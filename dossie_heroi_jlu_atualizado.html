@@ -1,0 +1,2949 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#060b14" />
+  <meta name="description" content="Ficha de personagem interativa para Justice League Unlimited RPG (JLURPG)." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>⭐</text></svg>" />
+  <title>Dossiê do Herói — Justice League Unlimited (DC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================================
+       1. VARIÁVEIS DE TEMA — MODO BRANCO (WATCHTOWER) & MODO NOTURNO (BATCAVE)
+       ========================================================================= */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Bebas Neue', Impact, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --radius-pill: 9999px;
+
+      --bg-canvas: #eef2f7;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f4f7fb;
+      --bg-surface-3: #e6ecf5;
+      --bg-input: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(15, 23, 42, 0.22);
+
+      --dc-blue: #1565c0;
+      --dc-blue-soft: rgba(21, 101, 192, 0.12);
+      --dc-gold: #c88a04;
+      --dc-gold-soft: rgba(200, 138, 4, 0.14);
+      --dc-crimson: #dc2626;
+      --dc-crimson-soft: rgba(220, 38, 38, 0.12);
+      --dc-emerald: #059669;
+      --dc-emerald-soft: rgba(5, 150, 105, 0.14);
+
+      --grid-dot: rgba(15, 23, 42, 0.055);
+      --tier-accent-start: var(--dc-blue);
+      --tier-accent-end: #38bdf8;
+      --tier-glow: rgba(21, 101, 192, 0.12);
+
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 38px rgba(15, 23, 42, 0.14);
+    }
+
+    html[data-theme="dark"] {
+      --bg-canvas: #060b14;
+      --bg-surface: #0c1424;
+      --bg-surface-2: #111c32;
+      --bg-surface-3: #182744;
+      --bg-input: #09101d;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
+
+      --dc-blue: #38bdf8;
+      --dc-blue-soft: rgba(56, 189, 248, 0.14);
+      --dc-gold: #facc15;
+      --dc-gold-soft: rgba(250, 204, 21, 0.14);
+      --dc-crimson: #f87171;
+      --dc-crimson-soft: rgba(248, 113, 113, 0.15);
+      --dc-emerald: #34d399;
+      --dc-emerald-soft: rgba(52, 211, 153, 0.14);
+
+      --grid-dot: rgba(148, 163, 184, 0.075);
+      --tier-accent-start: var(--dc-blue);
+      --tier-accent-end: #0284c7;
+      --tier-glow: rgba(56, 189, 248, 0.14);
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.65);
+    }
+
+
+    /* Assinatura visual dinâmica por Nível de Ameaça (Tier D a S) */
+    .sheet-instance[data-rank="D"],
+    .sheet-instance[data-rank="C"] {
+      --tier-accent-start: var(--dc-blue);
+      --tier-accent-end: #0284c7;
+      --tier-glow: rgba(56, 189, 248, 0.14);
+    }
+
+    .sheet-instance[data-rank="B"],
+    .sheet-instance[data-rank="A"] {
+      --tier-accent-start: var(--dc-gold);
+      --tier-accent-end: #f59e0b;
+      --tier-glow: rgba(250, 204, 21, 0.16);
+    }
+
+    .sheet-instance[data-rank="S"] {
+      --tier-accent-start: var(--dc-crimson);
+      --tier-accent-end: var(--dc-gold);
+      --tier-glow: rgba(248, 113, 113, 0.22);
+    }
+
+    /* =========================================================================
+       2. RESET E BASE TÁTICA
+       ========================================================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(var(--grid-dot) 1px, transparent 1px),
+        radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: clip;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      touch-action: manipulation;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--dc-blue);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================================
+       3. BARRA SUPERIOR FIXA DE COMANDO
+       ========================================================================= */
+    .top-command-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(12px);
+    }
+
+    .top-bar-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dc-star-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--dc-blue-soft);
+      color: var(--dc-blue);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(21, 101, 192, 0.28);
+    }
+
+    .dc-star-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--dc-gold);
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--dc-blue);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(21, 101, 192, 0.3);
+    }
+
+    html[data-theme="dark"] .mode-btn.active {
+      background: var(--dc-gold);
+      color: #060b14;
+      box-shadow: 0 2px 10px rgba(250, 204, 21, 0.28);
+    }
+
+    .telemetry-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pax-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-pill);
+      padding: 4px 8px 4px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pax-label {
+      color: var(--dc-gold);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .pax-counter-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-pill);
+      padding: 2px 8px;
+      color: var(--text-primary);
+    }
+
+    .pax-max-input {
+      width: 44px;
+      border: none;
+      background: transparent;
+      color: var(--dc-blue);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+
+    .pax-max-input::-webkit-outer-spin-button,
+    .pax-max-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .pax-step-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pax-step-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-3);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .pax-step-btn:hover {
+      background: var(--dc-blue);
+      color: #ffffff;
+      border-color: var(--dc-blue);
+    }
+
+    html[data-theme="dark"] .pax-step-btn:hover {
+      background: var(--dc-gold);
+      color: #060b14;
+      border-color: var(--dc-gold);
+    }
+
+    .pax-status-badge {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .pax-status-badge.ok {
+      background: var(--dc-emerald-soft);
+      color: var(--dc-emerald);
+    }
+
+    .pax-status-badge.over {
+      background: var(--dc-crimson-soft);
+      color: var(--dc-crimson);
+    }
+
+    .roteiro-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .mini-round-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-3);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .mini-round-btn:hover {
+      background: var(--dc-blue);
+      color: #ffffff;
+    }
+
+    .crisis-pill {
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      background: var(--dc-crimson-soft);
+      color: var(--dc-crimson);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .crisis-pill.active {
+      background: var(--dc-crimson);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(220, 38, 38, 0.45);
+    }
+
+    .file-actions-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-left: 10px;
+      margin-left: 2px;
+      border-left: 1px solid var(--border-strong);
+    }
+
+    .action-ghost-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .action-ghost-btn:hover {
+      background: var(--bg-surface-3);
+    }
+
+    .action-ghost-btn.armed {
+      border-color: var(--dc-crimson);
+      background: var(--dc-crimson-soft);
+      color: var(--dc-crimson);
+    }
+
+    /* =========================================================================
+       4. ESTRUTURA DO DOSSIÊ E SEÇÕES
+       ========================================================================= */
+    .workspace-container {
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+    }
+
+    .sheets-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 860px);
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .sheet-instance {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .dossier-card {
+      width: 100%;
+      min-width: 0;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 28px 30px;
+      box-shadow: 0 0 28px var(--tier-glow), var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .dossier-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--tier-accent-start), var(--tier-accent-end), var(--tier-accent-start));
+    }
+
+    .dossier-card::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      pointer-events: none;
+      background:
+        linear-gradient(to right, var(--border-strong) 2px, transparent 2px) 0 0,
+        linear-gradient(to bottom, var(--border-strong) 2px, transparent 2px) 0 0,
+        linear-gradient(to left, var(--border-strong) 2px, transparent 2px) 100% 0,
+        linear-gradient(to bottom, var(--border-strong) 2px, transparent 2px) 100% 0,
+        linear-gradient(to right, var(--border-strong) 2px, transparent 2px) 0 100%,
+        linear-gradient(to top, var(--border-strong) 2px, transparent 2px) 0 100%,
+        linear-gradient(to left, var(--border-strong) 2px, transparent 2px) 100% 100%,
+        linear-gradient(to top, var(--border-strong) 2px, transparent 2px) 100% 100%;
+      background-repeat: no-repeat;
+      background-size: 12px 12px;
+      opacity: 0.55;
+    }
+
+    .sheet-instance.crisis-active .dossier-card {
+      border-color: var(--dc-crimson);
+      box-shadow: 0 0 0 2px var(--dc-crimson-soft), var(--shadow-lg);
+    }
+
+    .edition-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .edition-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .origin-banner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--dc-blue-soft);
+      border: 1px solid rgba(21, 101, 192, 0.26);
+      color: var(--dc-blue);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .origin-banner-pill.origin-cosmic {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.36);
+      color: var(--dc-blue);
+    }
+
+    .origin-banner-pill.origin-mystic {
+      background: var(--dc-gold-soft);
+      border-color: rgba(200, 138, 4, 0.36);
+      color: var(--dc-gold);
+    }
+
+    .origin-banner-pill.origin-tactical {
+      background: var(--dc-emerald-soft);
+      border-color: rgba(5, 150, 105, 0.36);
+      color: var(--dc-emerald);
+    }
+
+    .dossier-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .dossier-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .dossier-title {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 5vw, 48px);
+      line-height: 0.98;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+    }
+
+    .dossier-title span {
+      color: var(--dc-crimson);
+    }
+
+    .threat-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+    }
+
+    .threat-label {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .rank-pills {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .rank-btn {
+      width: 34px;
+      height: 32px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+    }
+
+    .rank-btn:hover {
+      background: var(--bg-surface-3);
+      color: var(--text-primary);
+    }
+
+    .rank-btn.active {
+      background: var(--dc-blue);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(21, 101, 192, 0.32);
+    }
+
+    [data-sheet-theme="dark"] .rank-btn.active {
+      background: var(--dc-gold);
+      color: #060b14;
+      box-shadow: 0 2px 10px rgba(250, 204, 21, 0.28);
+    }
+
+    .threat-tier-caption {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--dc-gold);
+    }
+
+    .section-block {
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dc-gold);
+      margin-bottom: 12px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 15px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, var(--dc-blue), var(--dc-gold));
+      flex-shrink: 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .tier-limit-banner {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-pill);
+      background: var(--dc-gold-soft);
+      border: 1px solid rgba(200, 138, 4, 0.34);
+      color: var(--dc-gold);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      max-width: 100%;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dc-blue);
+    }
+
+    .modern-input,
+    .modern-select,
+    .modern-textarea {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+    }
+
+    .modern-input:focus,
+    .modern-select:focus,
+    .modern-textarea:focus {
+      border-color: var(--dc-blue);
+      box-shadow: 0 0 0 3px var(--dc-blue-soft);
+    }
+
+    .modern-textarea {
+      min-height: 86px;
+      resize: none;
+      overflow-y: hidden;
+      line-height: 1.55;
+    }
+
+    .modern-textarea.powers-box {
+      min-height: 118px;
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+    }
+
+    /* =========================================================================
+       5. ATRIBUTOS
+       ========================================================================= */
+    .attributes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .attr-card {
+      min-width: 0;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 18px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .attr-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .attr-name {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--dc-blue);
+    }
+
+    .attr-hero-score {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .attr-exponents-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .attr-base-big {
+      border: none;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 0.95;
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+      padding: 2px 4px;
+      border-radius: var(--radius-sm);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .attr-base-big:hover {
+      transform: scale(1.06);
+      color: var(--dc-blue);
+    }
+
+    .exp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.2;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease;
+    }
+
+    .exp-pill:hover {
+      transform: scale(1.06);
+    }
+
+    .exp-pill.bonus {
+      background: var(--dc-gold-soft);
+      color: var(--dc-gold);
+      border: 1px solid rgba(200, 138, 4, 0.42);
+    }
+
+    .exp-pill.bonus.negative {
+      background: var(--dc-crimson-soft);
+      color: var(--dc-crimson);
+      border-color: rgba(220, 38, 38, 0.42);
+    }
+
+    .exp-pill.epc {
+      background: var(--dc-emerald-soft);
+      color: var(--dc-emerald);
+      border: 1px solid rgba(5, 150, 105, 0.35);
+      font-size: 10px;
+      padding: 2px 8px;
+    }
+
+    .attr-progress-track {
+      width: 100%;
+      height: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-3);
+      overflow: hidden;
+    }
+
+    .attr-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--dc-blue), var(--dc-gold));
+      transition: width 0.2s ease;
+    }
+
+    .attr-steppers-pair {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .attr-stepper-epc-row {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .attr-stepper-epc-row .attr-stepper-pill {
+      width: 100%;
+      max-width: 156px;
+    }
+
+    .attr-stepper-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-pill);
+      padding: 3px 5px;
+      gap: 3px;
+    }
+
+    .stepper-caption {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .stepper-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--bg-surface-3);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .stepper-btn:hover {
+      background: var(--dc-blue);
+      color: #ffffff;
+    }
+
+    html[data-sheet-theme="dark"] .stepper-btn:hover {
+      background: var(--dc-gold);
+      color: #060b14;
+    }
+
+    .attr-total-pill {
+      padding: 6px 20px;
+      border-radius: var(--radius-pill);
+      background: var(--dc-blue-soft);
+      border: 1px solid rgba(30, 136, 229, 0.45);
+      color: var(--dc-blue);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+
+    .attr-footer-note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    /* =========================================================================
+       6. STATUS DE COMBATE & TRILHA DE CONDIÇÕES
+       ========================================================================= */
+    .combat-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .combat-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .combat-stat-card {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-align: center;
+    }
+
+    .combat-stat-card.alert-state {
+      border-color: var(--dc-crimson);
+      box-shadow: 0 0 0 1px var(--dc-crimson-soft);
+    }
+
+    .combat-stat-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .combat-stat-formula {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--dc-blue);
+    }
+
+    .combat-stat-value {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .combat-stat-value.neutral {
+      color: var(--text-primary);
+    }
+
+    .det-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .integrity-track {
+      width: 100%;
+      height: 5px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-3);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .integrity-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--dc-emerald);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .integrity-fill.warn {
+      background: var(--dc-gold);
+    }
+
+    .integrity-fill.danger {
+      background: var(--dc-crimson);
+    }
+
+    .combat-note-caption {
+      font-size: 10px;
+      line-height: 1.4;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .initiative-sub-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+
+    .conditions-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .conditions-heading {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: 2px;
+    }
+
+    .condition-track-card {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .condition-track-card:hover {
+      border-color: var(--dc-crimson);
+      color: var(--text-primary);
+    }
+
+    .condition-track-card.active {
+      background: var(--dc-crimson);
+      border-color: var(--dc-crimson);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.32);
+    }
+
+    .condition-track-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .condition-track-desc {
+      font-size: 10px;
+      line-height: 1.35;
+      opacity: 0.9;
+    }
+
+    .extra-fatigue-box {
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .extra-fatigue-title {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--dc-gold);
+      letter-spacing: 0.04em;
+    }
+
+    .extra-fatigue-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .extra-fatigue-btn {
+      padding: 7px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+    }
+
+    .extra-fatigue-btn.active {
+      background: var(--dc-gold);
+      border-color: var(--dc-gold);
+      color: #060b14;
+    }
+
+    /* =========================================================================
+       7. BLOCOS DE REFERÊNCIA E NOTIFICAÇÕES
+       ========================================================================= */
+    .rules-card {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .rules-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .rules-list li strong {
+      color: var(--dc-gold);
+      font-weight: 800;
+    }
+
+    .rules-note {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 11px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 200;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--dc-blue);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+    }
+
+    html[data-theme="dark"] .toast-banner {
+      background: var(--dc-gold);
+      color: #060b14;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       8. RESPONSIVIDADE
+       ========================================================================= */
+    @media (max-width: 768px) {
+      .top-bar-inner {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .brand-cluster {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .dc-star-badge {
+        padding: 5px 10px;
+        font-size: 11px;
+      }
+
+      .mode-btn {
+        padding: 6px 10px;
+        font-size: 11px;
+        min-height: 32px;
+      }
+
+      .telemetry-cluster {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .file-actions-group {
+        padding-left: 0;
+        margin-left: 0;
+        border-left: none;
+        width: 100%;
+        justify-content: flex-end;
+      }
+
+      .pax-pill,
+      .roteiro-pill {
+        flex: 1 1 auto;
+        justify-content: space-between;
+        padding: 5px 8px;
+        font-size: 11px;
+      }
+
+      .pax-step-btn,
+      .mini-round-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 15px;
+      }
+
+      .crisis-pill,
+      .action-ghost-btn {
+        min-height: 34px;
+        padding: 6px 12px;
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .attributes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .combat-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .workspace-container {
+        padding: 14px 10px 36px;
+      }
+
+      .dossier-card {
+        padding: 18px 14px;
+        border-radius: var(--radius-lg);
+      }
+
+      .dossier-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .threat-box {
+        align-items: flex-start;
+      }
+
+      .attr-card {
+        padding: 14px 10px;
+        gap: 10px;
+        border-radius: var(--radius-lg);
+      }
+
+      .attr-base-big {
+        font-size: 38px;
+      }
+
+      .stepper-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 15px;
+      }
+
+      .toast-banner {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand-cluster {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .dc-star-badge {
+        justify-content: center;
+      }
+
+      .mode-switcher {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .pax-pill {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .attributes-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* =========================================================================
+       9. IMPRESSÃO E EXPORTAÇÃO EM PDF (@media print)
+       ========================================================================= */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      html,
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #0f172a !important;
+        padding: 12mm 14mm !important;
+        margin: 0 !important;
+      }
+
+      .top-command-bar,
+      .toast-banner,
+      .stepper-btn,
+      .mini-round-btn,
+      .pax-step-group,
+      .attr-steppers-pair,
+      .attr-stepper-epc-row {
+        display: none !important;
+      }
+
+      .workspace-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .sheets-grid {
+        display: block !important;
+      }
+
+      .dossier-card {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        padding: 18px 20px !important;
+        border-radius: 12px !important;
+      }
+
+      .dossier-card::after {
+        display: none !important;
+      }
+
+      .section-block,
+      .combat-section-keep,
+      .combat-layout,
+      .combat-stats-grid,
+      .combat-stat-card,
+      .conditions-box,
+      .attr-card,
+      .rules-card {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .modern-input,
+      .modern-select,
+      .modern-textarea,
+      .attr-card,
+      .combat-stat-card,
+      .conditions-box,
+      .rules-card,
+      .attr-footer-note {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+    }
+
+    /* =========================================================================
+       10. AJUSTES: DETERMINAÇÃO ATUAL, CONTRASTE, TOQUE E MOVIMENTO REDUZIDO
+       ========================================================================= */
+    :root { --text-muted: #55657a; }
+    html[data-theme="dark"] { --text-muted: #8394ad; }
+
+    .det-current {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .det-current-value {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.95rem;
+      min-width: 76px;
+      text-align: center;
+    }
+    .det-dmg-btn {
+      min-width: 38px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font: 700 0.75rem var(--font-mono);
+      cursor: pointer;
+    }
+    .det-controls.det-stacked { flex-direction: column; gap: 10px; }
+    .det-buttons { display: flex; align-items: center; justify-content: center; gap: 14px; }
+    .det-dmg-btn.dmg { color: var(--dc-crimson); }
+    .det-dmg-btn.heal { color: var(--dc-emerald); }
+    .det-dmg-btn:hover { background: var(--bg-surface-3); }
+
+    .stepper-btn, .pax-step-btn, .mini-round-btn { min-width: 32px; min-height: 32px; }
+    @media (pointer: coarse) {
+      .stepper-btn, .pax-step-btn, .mini-round-btn { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
+      .det-dmg-btn { height: 40px; min-width: 44px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- BARRA SUPERIOR DE CONTROLE GLOBAL -->
+  <header class="top-command-bar" aria-label="Barra de comandos do dossiê">
+    <div class="top-bar-inner">
+      <div class="brand-cluster">
+        <div class="dc-star-badge">
+          <span class="dot" aria-hidden="true"></span>
+          DC • JLU DOSSIÊ
+        </div>
+
+        <div class="mode-switcher" role="group" aria-label="Modo de visualização">
+          <button type="button" class="mode-btn" id="btnModeLight" aria-pressed="false" onclick="DossierApp.setViewMode('light')">
+            ☀️ Modo Branco
+          </button>
+          <button type="button" class="mode-btn" id="btnModeDark" aria-pressed="true" onclick="DossierApp.setViewMode('dark')">
+            🌙 Modo Noturno
+          </button>
+        </div>
+      </div>
+
+      <div class="telemetry-cluster">
+        <div class="pax-pill">
+          <span class="pax-label">PAX</span>
+          <span class="pax-counter-box" id="paxCounterBox">
+            <span id="paxSpentDisplay">0</span>
+            <span>/</span>
+            <input type="number" class="pax-max-input" id="paxMaxInput" min="5" max="999" step="5" value="40"
+              aria-label="Limite máximo de PAX" onchange="DossierApp.setMaxPax(this.value)" />
+          </span>
+          <div class="pax-step-group" aria-label="Ajustar limite máximo de PAX">
+            <button type="button" class="pax-step-btn" onclick="DossierApp.stepMaxPax(-5)" aria-label="Diminuir limite máximo de PAX">−</button>
+            <button type="button" class="pax-step-btn" onclick="DossierApp.stepMaxPax(5)" aria-label="Aumentar limite máximo de PAX">+</button>
+          </div>
+          <span class="pax-status-badge ok" id="paxStatusBadge" aria-live="polite">OK</span>
+        </div>
+
+        <div class="roteiro-pill">
+          <span style="color: var(--dc-blue);">ROTEIRO</span>
+          <button type="button" class="mini-round-btn" onclick="DossierApp.changeRoteiro(-1)" aria-label="Diminuir Pontos de Roteiro">−</button>
+          <span id="roteiroDisplay" aria-live="polite">0</span>
+          <button type="button" class="mini-round-btn" onclick="DossierApp.changeRoteiro(1)" aria-label="Aumentar Pontos de Roteiro">+</button>
+        </div>
+
+        <button type="button" class="crisis-pill" id="crisisTopBtn" aria-pressed="false" onclick="DossierApp.toggleCrisis()">
+          ⚠️ CRISE
+        </button>
+
+        <div class="file-actions-group" aria-label="Ações de arquivo e impressão">
+          <button type="button" class="action-ghost-btn" onclick="DossierApp.exportJson()">⬇ Baixar Ficha</button>
+          <button type="button" class="action-ghost-btn" onclick="DossierApp.triggerImportJson()">⬆ Importar Ficha</button>
+          <button type="button" class="action-ghost-btn" onclick="DossierApp.printSheet()">🖨️ Imprimir / PDF</button>
+          <button type="button" class="action-ghost-btn" id="resetSheetBtn" onclick="DossierApp.resetSheet()">↺ Limpar</button>
+          <input type="file" id="importJsonInput" accept="application/json,.json" style="display: none;" onchange="DossierApp.handleJsonFile(event)" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ÁREA PRINCIPAL ONDE A FICHA É RENDERIZADA -->
+  <main class="workspace-container">
+    <div class="sheets-grid" id="sheetsGrid"></div>
+  </main>
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       MÓDULO 1: REGRAS, TABELAS E CONSTANTES OFICIAIS DO JLURPG
+       ========================================================================= */
+    const JLURPG_RULES = Object.freeze({
+      ORIGINS: [
+        "Amazonas",
+        "Atlante",
+        "Clone",
+        "Construto",
+        "Homo Magi",
+        "Humano",
+        "Kryptoniano",
+        "Marciano",
+        "Meta-Animal",
+        "Mítico",
+        "Meta-Humano",
+        "Novo Deus",
+        "Velocista",
+        "Tamaraneano",
+        "Thanagariano"
+      ],
+      ARCHETYPES: [
+        "Anti-Herói",
+        "Avatar Escolhido",
+        "Campeão do Amanhã",
+        "Detetive",
+        "Cavaleiro das Trevas",
+        "Emissário da Paz",
+        "Enfurecido",
+        "O Gênio",
+        "O Nobre",
+        "Herdeiro do Manto",
+        "O Novato",
+        "O Performista",
+        "O Revolucionário",
+        "Soldado da Causa",
+        "O Viajante"
+      ],
+      THREAT_TIERS: {
+        D: {
+          code: "D",
+          name: "Ano Um",
+          maxBase: 6,
+          suggestedPax: 40,
+          paxPerStep: 5,
+          detBase: 12,
+          defBase: 15,
+          label: "Tier D (Ano Um) • 40 PAX • Limite Base +6"
+        },
+        C: {
+          code: "C",
+          name: "Herói Local",
+          maxBase: 9,
+          suggestedPax: 60,
+          paxPerStep: 5,
+          detBase: 15,
+          defBase: 18,
+          label: "Tier C (Herói Local) • 60 PAX • Limite Base +9"
+        },
+        B: {
+          code: "B",
+          name: "Titãs",
+          maxBase: 12,
+          suggestedPax: 100,
+          paxPerStep: 5,
+          detBase: 20,
+          defBase: 21,
+          label: "Tier B (Titãs) • 100 PAX • Limite Base +12"
+        },
+        A: {
+          code: "A",
+          name: "Melhores do Mundo",
+          maxBase: 18,
+          suggestedPax: 150,
+          paxPerStep: 5,
+          detBase: 30,
+          defBase: 25,
+          label: "Tier A (Melhores do Mundo) • 150 PAX • Limite Base +18"
+        },
+        S: {
+          code: "S",
+          name: "Lendas",
+          maxBase: 21,
+          suggestedPax: 250,
+          paxPerStep: 10,
+          detBase: 50,
+          defBase: 30,
+          label: "Tier S (Lendas) • 250+ PAX • Limite Base +21"
+        }
+      },
+      ATTR_LIST: [
+        { key: "potencia", label: "POTÊNCIA" },
+        { key: "precisao", label: "PRECISÃO" },
+        { key: "agilidade", label: "AGILIDADE" },
+        { key: "resistencia", label: "RESISTÊNCIA" },
+        { key: "mente", label: "MENTE" },
+        { key: "espirito", label: "ESPÍRITO" }
+      ],
+      CONDITION_TRACK: [
+        {
+          key: "cansado",
+          label: "CANSADO",
+          desc: "Primeiro nível de desgaste; sem penalidade mecânica nos testes."
+        },
+        {
+          key: "ferido",
+          label: "FERIDO",
+          desc: "Aplica Desvantagem em TODOS os testes de d20."
+        },
+        {
+          key: "nocauteado",
+          label: "K.O. / NOCAUTEADO",
+          desc: "Personagem fora de combate."
+        }
+      ]
+    });
+
+    /* =========================================================================
+       MÓDULO 2: ESTADO, VALIDAÇÃO E CÁLCULOS MECÂNICOS
+       ========================================================================= */
+    const DossierState = (() => {
+      function createEmptySheet() {
+        return {
+          rank: "D",
+          civilId: "",
+          heroName: "",
+          mentor: "",
+          origin: "",
+          archetype: "",
+          player: "",
+          goldenCircleText: "",
+          attrs: {
+            potencia: { base: 0, bonus: 0, epc: 0 },
+            precisao: { base: 0, bonus: 0, epc: 0 },
+            agilidade: { base: 0, bonus: 0, epc: 0 },
+            resistencia: { base: 0, bonus: 0, epc: 0 },
+            mente: { base: 0, bonus: 0, epc: 0 },
+            espirito: { base: 0, bonus: 0, epc: 0 }
+          },
+          powersText: "",
+          equipmentText: "",
+          detExtra: 0,
+          detCurrent: null,
+          defBonus: 0,
+          initBonus: 0,
+          rdBonus: 0,
+          conditions: {
+            cansado: false,
+            ferido: false,
+            nocauteado: false,
+            cansadoExtra1: false,
+            cansadoExtra2: false
+          },
+          inventory: "",
+          notes: "",
+          roteiro: 0,
+          crisis: false
+        };
+      }
+
+      const state = {
+        viewMode: "dark",
+        maxPax: 40,
+        sheet: createEmptySheet(),
+        resetArmed: false,
+        lastOverPaxWarned: false
+      };
+
+      function clampNum(val, min, max, fallback = 0) {
+        const num = Number(val);
+        if (!Number.isFinite(num)) return fallback;
+        return Math.max(min, Math.min(max, Math.trunc(num)));
+      }
+
+      function sanitizeSheet(rawSheet) {
+        const empty = createEmptySheet();
+        if (!rawSheet || typeof rawSheet !== "object") return empty;
+
+        const validRank = Object.hasOwn(JLURPG_RULES.THREAT_TIERS, rawSheet.rank) ? rawSheet.rank : "D";
+        const tier = JLURPG_RULES.THREAT_TIERS[validRank];
+
+        const next = {
+          ...empty,
+          rank: validRank,
+          civilId: typeof rawSheet.civilId === "string" ? rawSheet.civilId : "",
+          heroName: typeof rawSheet.heroName === "string" ? rawSheet.heroName : "",
+          mentor: typeof rawSheet.mentor === "string" ? rawSheet.mentor : "",
+          origin: typeof rawSheet.origin === "string" ? rawSheet.origin : "",
+          archetype: typeof rawSheet.archetype === "string" ? rawSheet.archetype : "",
+          player: typeof rawSheet.player === "string" ? rawSheet.player : "",
+          goldenCircleText: typeof rawSheet.goldenCircleText === "string" ? rawSheet.goldenCircleText : "",
+          powersText: typeof rawSheet.powersText === "string" ? rawSheet.powersText : "",
+          equipmentText: typeof rawSheet.equipmentText === "string" ? rawSheet.equipmentText : "",
+          detExtra: clampNum(rawSheet.detExtra, -50, 200, 0),
+          detCurrent: rawSheet.detCurrent === null || rawSheet.detCurrent === undefined
+            ? null
+            : clampNum(rawSheet.detCurrent, 0, 999, 0),
+          defBonus: clampNum(rawSheet.defBonus, -30, 60, 0),
+          initBonus: clampNum(rawSheet.initBonus, -30, 60, 0),
+          rdBonus: clampNum(rawSheet.rdBonus, 0, 100, 0),
+          inventory: typeof rawSheet.inventory === "string" ? rawSheet.inventory : "",
+          notes: typeof rawSheet.notes === "string" ? rawSheet.notes : "",
+          roteiro: clampNum(rawSheet.roteiro, 0, 999, 0),
+          crisis: Boolean(rawSheet.crisis),
+          attrs: {},
+          conditions: {
+            cansado: Boolean(rawSheet.conditions?.cansado),
+            ferido: Boolean(rawSheet.conditions?.ferido),
+            nocauteado: Boolean(rawSheet.conditions?.nocauteado),
+            cansadoExtra1: Boolean(rawSheet.conditions?.cansadoExtra1),
+            cansadoExtra2: Boolean(rawSheet.conditions?.cansadoExtra2)
+          }
+        };
+
+        for (const item of JLURPG_RULES.ATTR_LIST) {
+          const srcAttr = rawSheet.attrs?.[item.key] || {};
+          const clampedBase = clampNum(srcAttr.base, 0, tier.maxBase, 0);
+          const alignedBase = Math.min(tier.maxBase, Math.round(clampedBase / 3) * 3);
+          next.attrs[item.key] = {
+            base: alignedBase,
+            bonus: clampNum(srcAttr.bonus, -30, 60, 0),
+            epc: clampNum(srcAttr.epc, -30, 60, 0)
+          };
+        }
+
+        return next;
+      }
+
+      function getAttrTotal(attrObj) {
+        return (Number(attrObj?.base) || 0) + (Number(attrObj?.bonus) || 0) + (Number(attrObj?.epc) || 0);
+      }
+
+      // Tiers D-A: 5 PAX por +3 na Base | Tier S: 10 PAX por +3 na Base
+      function calculatePaxSpent(sheet = state.sheet) {
+        const tier = JLURPG_RULES.THREAT_TIERS[sheet.rank] || JLURPG_RULES.THREAT_TIERS.D;
+        let totalBase = 0;
+        for (const item of JLURPG_RULES.ATTR_LIST) {
+          totalBase += Math.max(0, Number(sheet.attrs[item.key]?.base) || 0);
+        }
+        const stepsOfThree = Math.floor(totalBase / 3);
+        return stepsOfThree * tier.paxPerStep;
+      }
+
+      function calculateCombatStats(sheet = state.sheet) {
+        const tier = JLURPG_RULES.THREAT_TIERS[sheet.rank] || JLURPG_RULES.THREAT_TIERS.D;
+        const agi = getAttrTotal(sheet.attrs.agilidade);
+        const res = getAttrTotal(sheet.attrs.resistencia);
+        const esp = getAttrTotal(sheet.attrs.espirito);
+
+        const detMax = Math.max(1, tier.detBase + res + esp + (Number(sheet.detExtra) || 0));
+        const defense = tier.defBase + (Number(sheet.defBonus) || 0);
+        const initiative = 10 + agi + (Number(sheet.initBonus) || 0);
+        const damageReduction = Math.max(0, Number(sheet.rdBonus) || 0);
+
+        return {
+          tier,
+          agi,
+          res,
+          esp,
+          detMax,
+          defense,
+          initiative,
+          damageReduction
+        };
+      }
+
+      // Determinação atual (null = cheia, acompanha o máximo)
+      function getDetCurrent(sheet = state.sheet, stats = calculateCombatStats(sheet)) {
+        if (sheet.detCurrent === null || sheet.detCurrent === undefined) return stats.detMax;
+        return Math.max(0, Math.min(stats.detMax, Number(sheet.detCurrent) || 0));
+      }
+
+      return {
+        state,
+        getDetCurrent,
+        createEmptySheet,
+        clampNum,
+        sanitizeSheet,
+        getAttrTotal,
+        calculatePaxSpent,
+        calculateCombatStats
+      };
+    })();
+
+    /* =========================================================================
+       MÓDULO 3: PERSISTÊNCIA, EXPORTAÇÃO E IMPORTAÇÃO JSON
+       ========================================================================= */
+    const DossierStorage = (() => {
+      const STORAGE_KEY = "jlu_hero_dossier_v4";
+
+      let saveTimer = null;
+      let saveFailedWarned = false;
+
+      function saveNow() {
+        clearTimeout(saveTimer);
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              viewMode: DossierState.state.viewMode,
+              maxPax: DossierState.state.maxPax,
+              sheet: DossierState.state.sheet
+            })
+          );
+        } catch (err) {
+          if (!saveFailedWarned) {
+            saveFailedWarned = true;
+            DossierView.showToast("Não foi possível salvar no navegador. Use ⬇ Baixar Ficha para guardar sua ficha.");
+          }
+        }
+      }
+
+      function save() {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveNow, 300);
+      }
+
+      function load() {
+        try {
+          const raw =
+            localStorage.getItem(STORAGE_KEY) ||
+            localStorage.getItem("jlu_hero_dossier_v3") ||
+            localStorage.getItem("jlu_hero_dossier_v2");
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed.viewMode === "light" || parsed.viewMode === "dark") {
+            DossierState.state.viewMode = parsed.viewMode;
+          }
+          if (parsed.maxPax) {
+            DossierState.state.maxPax = DossierState.clampNum(parsed.maxPax, 5, 999, 40);
+          }
+          if (parsed.sheet) {
+            DossierState.state.sheet = DossierState.sanitizeSheet(parsed.sheet);
+          }
+        } catch (err) {
+          // Mantém o estado limpo caso o storage esteja corrompido
+        }
+      }
+
+      function slugify(text) {
+        return String(text || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+      }
+
+      function buildExportFilename(sheet) {
+        const heroSlug = slugify(sheet.heroName) || "heroi";
+        const tierSlug = slugify(sheet.rank) || "d";
+        return `dossie-${heroSlug}-tier-${tierSlug}.json`;
+      }
+
+      function exportJson() {
+        const s = DossierState.state.sheet;
+        const payload = {
+          system: "JLURPG",
+          schemaVersion: 4,
+          exportedAt: new Date().toISOString(),
+          maxPax: DossierState.state.maxPax,
+          sheet: s
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = buildExportFilename(s);
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        return link.download;
+      }
+
+      function parseImportedJson(textContent) {
+        const parsed = JSON.parse(textContent);
+        if (!parsed || typeof parsed !== "object") {
+          throw new Error("O arquivo JSON não contém um objeto válido.");
+        }
+        const candidateSheet = parsed.sheet && typeof parsed.sheet === "object" ? parsed.sheet : parsed;
+        const hasAnySheetField =
+          "rank" in candidateSheet ||
+          "heroName" in candidateSheet ||
+          "attrs" in candidateSheet ||
+          "conditions" in candidateSheet;
+
+        if (!hasAnySheetField) {
+          throw new Error("Estrutura de ficha JLURPG não reconhecida no JSON.");
+        }
+
+        const sanitizedSheet = DossierState.sanitizeSheet(candidateSheet);
+        const tier = JLURPG_RULES.THREAT_TIERS[sanitizedSheet.rank] || JLURPG_RULES.THREAT_TIERS.D;
+        const nextMaxPax = parsed.maxPax
+          ? DossierState.clampNum(parsed.maxPax, 5, 999, tier.suggestedPax)
+          : tier.suggestedPax;
+
+        return { sheet: sanitizedSheet, maxPax: nextMaxPax };
+      }
+
+      return {
+        save,
+        flush: saveNow,
+        load,
+        exportJson,
+        parseImportedJson
+      };
+    })();
+
+    /* =========================================================================
+       MÓDULO 4: RENDERIZAÇÃO E ATUALIZAÇÃO REATIVA DE DOM
+       ========================================================================= */
+    const DossierView = (() => {
+      function escapeHTML(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatSigned(num) {
+        const n = Number(num) || 0;
+        return n >= 0 ? `+${n}` : `${n}`;
+      }
+
+      function getOriginBadgeMeta(origin) {
+        if (!origin) {
+          return { text: "UNIVERSO DC • SEM ORIGEM", cls: "" };
+        }
+        const cosmic = ["Kryptoniano", "Marciano", "Novo Deus", "Tamaraneano", "Thanagariano", "Velocista"];
+        const mystic = ["Amazonas", "Atlante", "Homo Magi", "Mítico"];
+        let cls = "origin-tactical";
+        if (cosmic.includes(origin)) cls = "origin-cosmic";
+        else if (mystic.includes(origin)) cls = "origin-mystic";
+        return { text: `ORIGEM: ${origin}`, cls };
+      }
+
+      function autoResizeTextarea(el) {
+        if (!el) return;
+        el.style.height = "auto";
+        const minH = el.classList.contains("powers-box") ? 118 : 86;
+        el.style.height = Math.max(minH, el.scrollHeight) + "px";
+      }
+
+      function resizeAllTextareas() {
+        document.querySelectorAll("textarea.auto-expand").forEach((ta) => autoResizeTextarea(ta));
+      }
+
+      function buildSheetHTML(themeMode, instanceId) {
+        const s = DossierState.state.sheet;
+        const stats = DossierState.calculateCombatStats(s);
+        const tier = stats.tier;
+        const originMeta = getOriginBadgeMeta(s.origin);
+        const detCur = DossierState.getDetCurrent(s, stats);
+        const editionText =
+          themeMode === "dark"
+            ? "🌙 Modo Noturno • Batcave Edition"
+            : "☀️ Modo Branco • Watchtower Edition";
+
+        const originOptionsHTML = [
+          `<option value="">— SELECIONE A ORIGEM —</option>`,
+          ...JLURPG_RULES.ORIGINS.map(
+            (orig) =>
+              `<option value="${escapeHTML(orig)}" ${s.origin === orig ? "selected" : ""}>${escapeHTML(orig)}</option>`
+          )
+        ].join("");
+
+        const archetypeOptionsHTML = [
+          `<option value="">— SELECIONE O ARQUÉTIPO —</option>`,
+          ...JLURPG_RULES.ARCHETYPES.map(
+            (arch) =>
+              `<option value="${escapeHTML(arch)}" ${s.archetype === arch ? "selected" : ""}>${escapeHTML(arch)}</option>`
+          )
+        ].join("");
+
+        const rankButtonsHTML = Object.keys(JLURPG_RULES.THREAT_TIERS)
+          .map(
+            (code) =>
+              `<button type="button" class="rank-btn ${s.rank === code ? "active" : ""}" data-rank-btn="${code}" aria-pressed="${s.rank === code}" onclick="DossierApp.setRank('${code}')" title="${escapeHTML(JLURPG_RULES.THREAT_TIERS[code].label)}">${code}</button>`
+          )
+          .join("");
+
+        const attrCardsHTML = JLURPG_RULES.ATTR_LIST.map((item) => {
+          const d = s.attrs[item.key] || { base: 0, bonus: 0, epc: 0 };
+          const total = DossierState.getAttrTotal(d);
+          const bonusNegClass = d.bonus < 0 ? "negative" : "";
+          const pct = Math.min(100, Math.max(0, Math.round((d.base / Math.max(1, tier.maxBase)) * 100)));
+
+          return `
+            <div class="attr-card" data-attr-card="${item.key}">
+              <div class="attr-name">${item.label}</div>
+
+              <div class="attr-hero-score">
+                <button type="button" class="attr-base-big" title="Clique para ciclar Base de +3 em +3 (0 até +${tier.maxBase})" aria-label="Base de ${item.label}: ${d.base}. Clique para avançar em 3" onclick="DossierApp.cycleAttrBase('${item.key}')">${d.base}</button>
+                <div class="attr-exponents-col">
+                  <button type="button" class="exp-pill bonus ${bonusNegClass}" title="Bônus (Origem/Itens) — clique para +1, botão direito para -1" aria-label="Bônus de ${item.label}: ${formatSigned(d.bonus)}" onclick="DossierApp.updateAttr('${item.key}', 'bonus', 1)" oncontextmenu="event.preventDefault(); DossierApp.updateAttr('${item.key}', 'bonus', -1);">${formatSigned(d.bonus)}</button>
+                  <button type="button" class="exp-pill epc" title="EPC (não gasta PAX) — clique para +1, botão direito para -1" aria-label="EPC de ${item.label}: ${formatSigned(d.epc)}" onclick="DossierApp.updateAttr('${item.key}', 'epc', 1)" oncontextmenu="event.preventDefault(); DossierApp.updateAttr('${item.key}', 'epc', -1);">${formatSigned(d.epc)}</button>
+                </div>
+              </div>
+
+              <div class="attr-progress-track" aria-hidden="true">
+                <div class="attr-progress-fill" data-attr-progress="${item.key}" style="width: ${pct}%;"></div>
+              </div>
+
+              <div class="attr-steppers-pair">
+                <div class="attr-stepper-pill">
+                  <button type="button" class="stepper-btn" onclick="DossierApp.updateAttr('${item.key}', 'base', -3)" aria-label="Diminuir Base de ${item.label} em 3">−</button>
+                  <span class="stepper-caption">BASE +3</span>
+                  <button type="button" class="stepper-btn" onclick="DossierApp.updateAttr('${item.key}', 'base', 3)" aria-label="Aumentar Base de ${item.label} em 3">+</button>
+                </div>
+                <div class="attr-stepper-pill">
+                  <button type="button" class="stepper-btn" onclick="DossierApp.updateAttr('${item.key}', 'bonus', -1)" aria-label="Diminuir Bônus de ${item.label}">−</button>
+                  <span class="stepper-caption">BÔN</span>
+                  <button type="button" class="stepper-btn" onclick="DossierApp.updateAttr('${item.key}', 'bonus', 1)" aria-label="Aumentar Bônus de ${item.label}">+</button>
+                </div>
+              </div>
+
+              <div class="attr-stepper-epc-row">
+                <div class="attr-stepper-pill">
+                  <button type="button" class="stepper-btn" onclick="DossierApp.updateAttr('${item.key}', 'epc', -1)" aria-label="Diminuir EPC de ${item.label}">−</button>
+                  <span class="stepper-caption">EPC</span>
+                  <button type="button" class="stepper-btn" onclick="DossierApp.updateAttr('${item.key}', 'epc', 1)" aria-label="Aumentar EPC de ${item.label}">+</button>
+                </div>
+              </div>
+
+              <div class="attr-total-pill" data-attr-total="${item.key}">TOTAL ${total}</div>
+            </div>
+          `;
+        }).join("");
+
+        const conditionCardsHTML = JLURPG_RULES.CONDITION_TRACK.map((cond) => {
+          const active = Boolean(s.conditions[cond.key]);
+          return `
+            <button type="button" class="condition-track-card ${active ? "active" : ""}" data-condition-btn="${cond.key}" aria-pressed="${active}" onclick="DossierApp.toggleCondition('${cond.key}')">
+              <span class="condition-track-top">
+                <span>${cond.label}</span>
+                <span data-condition-state="${cond.key}">${active ? "ATIVO" : "LIVRE"}</span>
+              </span>
+              <span class="condition-track-desc">${cond.desc}</span>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <article class="sheet-instance ${s.crisis ? "crisis-active" : ""}" id="${instanceId}" data-sheet-theme="${themeMode}" data-rank="${s.rank}">
+            <div class="dossier-card">
+              <div class="edition-tag-row">
+                <span class="edition-pill" data-edition-pill>${editionText}</span>
+                <span class="origin-banner-pill ${originMeta.cls}" data-origin-badge>${escapeHTML(originMeta.text)}</span>
+              </div>
+
+              <!-- CABEÇALHO DO DOSSIÊ -->
+              <header class="dossier-header">
+                <div>
+                  <div class="dossier-kicker">JUSTICE LEAGUE UNLIMITED</div>
+                  <h1 class="dossier-title">DOSSIÊ DO <span>HERÓI</span></h1>
+                </div>
+
+                <div class="threat-box">
+                  <span class="threat-label">NÍVEL DE AMEAÇA</span>
+                  <div class="rank-pills" role="group" aria-label="Selecionar Tier de Ameaça">${rankButtonsHTML}</div>
+                  <span class="threat-tier-caption" data-tier-caption>${tier.label}</span>
+                </div>
+              </header>
+
+              <!-- 1. IDENTIFICAÇÃO -->
+              <section class="section-block">
+                <div class="grid-3">
+                  <div class="field-group">
+                    <label class="field-label" for="${instanceId}_civilId">IDENTIDADE CIVIL</label>
+                    <input id="${instanceId}_civilId" type="text" class="modern-input" data-field="civilId"
+                      value="${escapeHTML(s.civilId)}" placeholder="Nome civil / identidade secreta..."
+                      oninput="DossierApp.updateField('civilId', this.value)" />
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="${instanceId}_heroName">NOME DE HERÓI</label>
+                    <input id="${instanceId}_heroName" type="text" class="modern-input" data-field="heroName"
+                      value="${escapeHTML(s.heroName)}" placeholder="Codinome heróico..."
+                      oninput="DossierApp.updateField('heroName', this.value)" />
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="${instanceId}_mentor">MENTOR / GRUPO</label>
+                    <input id="${instanceId}_mentor" type="text" class="modern-input" data-field="mentor"
+                      value="${escapeHTML(s.mentor)}" placeholder="Mentor, equipe ou afiliação..."
+                      oninput="DossierApp.updateField('mentor', this.value)" />
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="${instanceId}_origin">ORIGEM</label>
+                    <select id="${instanceId}_origin" class="modern-select" data-field="origin"
+                      onchange="DossierApp.updateField('origin', this.value)">
+                      ${originOptionsHTML}
+                    </select>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="${instanceId}_archetype">ARQUÉTIPO</label>
+                    <select id="${instanceId}_archetype" class="modern-select" data-field="archetype"
+                      onchange="DossierApp.updateField('archetype', this.value)">
+                      ${archetypeOptionsHTML}
+                    </select>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="${instanceId}_player">JOGADOR</label>
+                    <input id="${instanceId}_player" type="text" class="modern-input" data-field="player"
+                      value="${escapeHTML(s.player)}" placeholder="Nome do jogador..."
+                      oninput="DossierApp.updateField('player', this.value)" />
+                  </div>
+                </div>
+              </section>
+
+              <!-- 2. O CÍRCULO DOURADO -->
+              <section class="section-block">
+                <h2 class="section-title">O CÍRCULO DOURADO</h2>
+                <textarea class="modern-textarea powers-box auto-expand" data-field="goldenCircleText"
+                  aria-label="O Círculo Dourado: por que luta, como luta e por quem luta"
+                  placeholder="Descreva por que luta, como luta e por quem luta o herói..."
+                  oninput="DossierApp.updateField('goldenCircleText', this.value); DossierView.autoResizeTextarea(this);">${escapeHTML(s.goldenCircleText)}</textarea>
+              </section>
+
+              <!-- 3. ATRIBUTOS -->
+              <section class="section-block">
+                <h2 class="section-title" data-attr-section-title>ATRIBUTOS (${tier.paxPerStep} PAX = +3 BASE)</h2>
+                <div class="tier-limit-banner" data-tier-banner>
+                  TIER ${tier.code} (${tier.name.toUpperCase()}): LIMITE MÁX. POR ATRIBUTO (BASE): +${tier.maxBase} • CUSTO: ${tier.paxPerStep} PAX / +3 BASE
+                </div>
+                <div class="attributes-grid">
+                  ${attrCardsHTML}
+                </div>
+                <p class="attr-footer-note">
+                  Atributos evoluem obrigatoriamente em múltiplos de +3. Limites referem-se à compra direta com PAX; Poderes e Equipamentos podem ultrapassá-los.
+                </p>
+              </section>
+
+              <!-- 4. PODERES & HABILIDADES -->
+              <section class="section-block">
+                <h2 class="section-title">PODERES &amp; HABILIDADES</h2>
+                <textarea class="modern-textarea powers-box auto-expand" data-field="powersText"
+                  aria-label="Poderes e Habilidades"
+                  placeholder="Descreva os poderes, habilidades, perícias e manifestações do herói..."
+                  oninput="DossierApp.updateField('powersText', this.value); DossierView.autoResizeTextarea(this);">${escapeHTML(s.powersText)}</textarea>
+              </section>
+
+              <!-- 5. EQUIPAMENTOS & ITENS -->
+              <section class="section-block">
+                <h2 class="section-title">EQUIPAMENTOS &amp; ITENS</h2>
+                <textarea class="modern-textarea powers-box auto-expand" data-field="equipmentText"
+                  aria-label="Equipamentos e Itens"
+                  placeholder="Liste armas, artefatos, veículos, trajes e itens especiais..."
+                  oninput="DossierApp.updateField('equipmentText', this.value); DossierView.autoResizeTextarea(this);">${escapeHTML(s.equipmentText)}</textarea>
+              </section>
+
+              <!-- 6. STATUS DE COMBATE & TRILHA DE CONDIÇÕES -->
+              <section class="section-block combat-section-keep">
+                <h2 class="section-title">STATUS DE COMBATE</h2>
+                <div class="combat-layout">
+                  <div class="combat-stats-grid">
+                    <div class="combat-stat-card" data-combat-card="determination">
+                      <span class="combat-stat-label">DETERMINAÇÃO</span>
+                      <span class="combat-stat-formula" data-formula="determination">(Base ${tier.detBase} + RES + ESP)</span>
+                      <div class="det-controls det-stacked">
+                        <span class="combat-stat-value" aria-live="polite" title="Determinação atual / máxima"><span data-stat="detCurrent">${detCur}</span> / <span data-stat="detMaxLabel">${stats.detMax}</span></span>
+                        <div class="det-buttons">
+                          <button type="button" class="mini-round-btn" onclick="DossierApp.changeDetCurrent(-1)" aria-label="Diminuir Determinação atual">−</button>
+                          <button type="button" class="mini-round-btn" onclick="DossierApp.changeDetCurrent(1)" aria-label="Aumentar Determinação atual">+</button>
+                        </div>
+                      </div>
+                      <div class="integrity-track" aria-hidden="true">
+                        <div class="integrity-fill" data-integrity-fill></div>
+                      </div>
+                    </div>
+
+                    <div class="combat-stat-card">
+                      <span class="combat-stat-label">DEFESA</span>
+                      <span class="combat-stat-formula" data-formula="defense">(Base ${tier.defBase} + Bônus)</span>
+                      <div class="det-controls">
+                        <button type="button" class="mini-round-btn" onclick="DossierApp.changeDefBonus(-1)" aria-label="Diminuir bônus de Defesa">−</button>
+                        <span class="combat-stat-value neutral" data-stat="defense">${stats.defense}</span>
+                        <button type="button" class="mini-round-btn" onclick="DossierApp.changeDefBonus(1)" aria-label="Aumentar bônus de Defesa">+</button>
+                      </div>
+                      <span class="combat-note-caption">O Atributo Resistência só é somado à Defesa durante a Ação de Bloquear.</span>
+                    </div>
+
+                    <div class="combat-stat-card">
+                      <span class="combat-stat-label">INICIATIVA</span>
+                      <span class="combat-stat-formula">(10 + AGILIDADE)</span>
+                      <div class="det-controls">
+                        <button type="button" class="mini-round-btn" onclick="DossierApp.changeInitBonus(-1)" aria-label="Diminuir bônus de Iniciativa">−</button>
+                        <span class="combat-stat-value neutral" data-stat="initiative">${stats.initiative}</span>
+                        <button type="button" class="mini-round-btn" onclick="DossierApp.changeInitBonus(1)" aria-label="Aumentar bônus de Iniciativa">+</button>
+                      </div>
+                      <div class="initiative-sub-pill">10 + Agilidade (+ Bônus de Poderes)</div>
+                    </div>
+
+                    <div class="combat-stat-card">
+                      <span class="combat-stat-label">REDUÇÃO DE DANO (RD)</span>
+                      <span class="combat-stat-formula">RD (Poderes / Traços / Armaduras)</span>
+                      <div class="det-controls">
+                        <button type="button" class="mini-round-btn" onclick="DossierApp.changeRdBonus(-1)" aria-label="Diminuir Redução de Dano">−</button>
+                        <span class="combat-stat-value neutral" data-stat="damageReduction">${stats.damageReduction}</span>
+                        <button type="button" class="mini-round-btn" onclick="DossierApp.changeRdBonus(1)" aria-label="Aumentar Redução de Dano">+</button>
+                      </div>
+                      <span class="combat-note-caption">Resistência não fornece RD passiva.</span>
+                    </div>
+                  </div>
+
+                  <div class="conditions-box" role="group" aria-label="Trilha de Condições">
+                    <div class="conditions-heading">TRILHA DE CONDIÇÕES</div>
+                    ${conditionCardsHTML}
+
+                    <div class="extra-fatigue-box">
+                      <div class="extra-fatigue-title">Cansado Adicional (Concedido por Poderes)</div>
+                      <div class="extra-fatigue-grid">
+                        <button type="button" class="extra-fatigue-btn ${s.conditions.cansadoExtra1 ? "active" : ""}"
+                          data-extra-condition="cansadoExtra1" aria-pressed="${Boolean(s.conditions.cansadoExtra1)}"
+                          onclick="DossierApp.toggleCondition('cansadoExtra1')">
+                          Cansado Extra 1
+                        </button>
+                        <button type="button" class="extra-fatigue-btn ${s.conditions.cansadoExtra2 ? "active" : ""}"
+                          data-extra-condition="cansadoExtra2" aria-pressed="${Boolean(s.conditions.cansadoExtra2)}"
+                          onclick="DossierApp.toggleCondition('cansadoExtra2')">
+                          Cansado Extra 2
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 7. INVENTÁRIO & ANOTAÇÕES GERAIS -->
+              <section class="section-block">
+                <h2 class="section-title">INVENTÁRIO</h2>
+                <textarea class="modern-textarea auto-expand" data-field="inventory"
+                  aria-label="Inventário"
+                  placeholder="Itens carregados no dia a dia, recursos e pertences..."
+                  oninput="DossierApp.updateField('inventory', this.value); DossierView.autoResizeTextarea(this);">${escapeHTML(s.inventory)}</textarea>
+              </section>
+
+              <section class="section-block">
+                <h2 class="section-title">ANOTAÇÕES GERAIS</h2>
+                <textarea class="modern-textarea auto-expand" data-field="notes"
+                  aria-label="Anotações Gerais"
+                  placeholder="Histórico, aliados, fraquezas, ganchos de campanha..."
+                  oninput="DossierApp.updateField('notes', this.value); DossierView.autoResizeTextarea(this);">${escapeHTML(s.notes)}</textarea>
+              </section>
+
+              <!-- 8. REGRAS DE REFERÊNCIA -->
+              <section class="section-block">
+                <h2 class="section-title">USO DE PONTOS DE ROTEIRO (PÁGS 6-9)</h2>
+                <div class="rules-card">
+                  <ul class="rules-list">
+                    <li><strong>• GARANTIR SUCESSO:</strong> Gaste 1 para ter sucesso automático ou +7 na rolagem.</li>
+                    <li><strong>• SOBREVIVER (Armadura de Roteiro):</strong> Gaste 1 para anular um ataque mortal.</li>
+                    <li><strong>• REESCREVER (Retcon):</strong> Gaste 3 para reverter um livro preparado, aliado ou bloqueio.</li>
+                    <li><strong>• PÁGINA DUPLA:</strong> Gaste 1-3 para aumentar o Grau de seu poder (Gera Condições depois).</li>
+                    <li><strong>• INTRODUZIR FATO:</strong> Gaste 1 para criar um detalhe conveniente no cenário.</li>
+                  </ul>
+                  <p class="rules-note">* O uso gera Pontos de Intrigas para o GM e usa o Dado de Crise (1d6 em Pontos Básicos).</p>
+                </div>
+              </section>
+
+              <section class="section-block" style="margin-bottom: 0;">
+                <h2 class="section-title">GUIA DE COMBATE (REFERÊNCIA)</h2>
+                <div class="rules-card">
+                  <ul class="rules-list">
+                    <li><strong>• ATACAR (1 Ação):</strong> Teste de Potência ou Defesa. Dano na Determinação.</li>
+                    <li><strong>• BLOQUEAR (1 Ação):</strong> +1 Defesa por Tier até próxima tarefa.</li>
+                    <li><strong>• ESQUIVA (1 Ação):</strong> Teste de Agilidade ou bloqueio para anular dano.</li>
+                    <li><strong>• AJUDAR/MOVER (1 Ação):</strong> Auxilia aliado ou move 1 Distância.</li>
+                    <li><strong>• DEFENDER (1 Ação):</strong> +2 Defesa para aliado, -2 para você.</li>
+                    <li><strong>• COBERTURA (1 Ação):</strong> Atrapalha Inimigo. Protetor: ataque dele contra aliado tirar -5.</li>
+                    <li><strong>• DESARMAR (3 Ações):</strong> Teste Oposto para tirar arma.</li>
+                    <li><strong>• LIBERTAR (1 Ação):</strong> Teste para sair de amarras/agarrão.</li>
+                    <li><strong>• SUPERAR LIMITES (2 Ações):</strong> Marca Condição para recuperar Determinação Base.</li>
+                  </ul>
+                </div>
+              </section>
+            </div>
+          </article>
+        `;
+      }
+
+      function applyThemeControls(mode) {
+        document.documentElement.setAttribute("data-theme", mode);
+        const lightBtn = document.getElementById("btnModeLight");
+        const darkBtn = document.getElementById("btnModeDark");
+        if (lightBtn) {
+          lightBtn.classList.toggle("active", mode === "light");
+          lightBtn.setAttribute("aria-pressed", String(mode === "light"));
+        }
+        if (darkBtn) {
+          darkBtn.classList.toggle("active", mode === "dark");
+          darkBtn.setAttribute("aria-pressed", String(mode === "dark"));
+        }
+        document.querySelectorAll(".sheet-instance").forEach((inst) => inst.setAttribute("data-sheet-theme", mode));
+        document.querySelectorAll("[data-edition-pill]").forEach((el) => {
+          el.textContent = mode === "dark" ? "🌙 Modo Noturno • Batcave Edition" : "☀️ Modo Branco • Watchtower Edition";
+        });
+      }
+
+      function applyTheme() {
+        applyThemeControls(DossierState.state.viewMode === "light" ? "light" : "dark");
+      }
+
+      function renderFull() {
+        const grid = document.getElementById("sheetsGrid");
+        if (!grid) return;
+
+        const mode = DossierState.state.viewMode === "light" ? "light" : "dark";
+        applyThemeControls(mode);
+
+        grid.innerHTML = buildSheetHTML(mode, `sheet_${mode}`);
+        syncAll();
+        resizeAllTextareas();
+      }
+
+      function syncTopBar() {
+        const s = DossierState.state.sheet;
+        const spent = DossierState.calculatePaxSpent(s);
+        const maxPax = Math.max(5, Number(DossierState.state.maxPax) || 40);
+
+        const spentEl = document.getElementById("paxSpentDisplay");
+        const maxInputEl = document.getElementById("paxMaxInput");
+        const badgeEl = document.getElementById("paxStatusBadge");
+        const roteiroEl = document.getElementById("roteiroDisplay");
+        const crisisBtn = document.getElementById("crisisTopBtn");
+        const resetBtn = document.getElementById("resetSheetBtn");
+
+        if (spentEl) spentEl.textContent = String(spent);
+        if (maxInputEl && document.activeElement !== maxInputEl) {
+          maxInputEl.value = String(maxPax);
+        }
+
+        const isOver = spent > maxPax;
+        if (spentEl) {
+          spentEl.style.color = isOver ? "var(--dc-crimson)" : "var(--text-primary)";
+        }
+        if (badgeEl) {
+          badgeEl.textContent = isOver ? `EXCEDIDO (+${spent - maxPax})` : "OK";
+          badgeEl.className = "pax-status-badge " + (isOver ? "over" : "ok");
+        }
+
+        if (roteiroEl) {
+          roteiroEl.textContent = String(s.roteiro || 0);
+        }
+
+        if (crisisBtn) {
+          crisisBtn.classList.toggle("active", Boolean(s.crisis));
+          crisisBtn.setAttribute("aria-pressed", String(Boolean(s.crisis)));
+        }
+
+        if (resetBtn) {
+          resetBtn.classList.toggle("armed", Boolean(DossierState.state.resetArmed));
+          resetBtn.textContent = DossierState.state.resetArmed ? "⚠ Confirmar Limpar" : "↺ Limpar";
+        }
+      }
+
+      function syncSheetDynamicElements() {
+        const s = DossierState.state.sheet;
+        const stats = DossierState.calculateCombatStats(s);
+        const tier = stats.tier;
+        const originMeta = getOriginBadgeMeta(s.origin);
+
+        document.querySelectorAll(".sheet-instance").forEach((inst) => {
+          inst.setAttribute("data-rank", s.rank);
+          inst.classList.toggle("crisis-active", Boolean(s.crisis));
+        });
+
+        document.querySelectorAll("[data-rank-btn]").forEach((btn) => {
+          const code = btn.getAttribute("data-rank-btn");
+          const isAct = code === s.rank;
+          btn.classList.toggle("active", isAct);
+          btn.setAttribute("aria-pressed", String(isAct));
+        });
+
+        document.querySelectorAll("[data-tier-caption]").forEach((el) => {
+          el.textContent = tier.label;
+        });
+
+        document.querySelectorAll("[data-attr-section-title]").forEach((el) => {
+          el.textContent = `ATRIBUTOS (${tier.paxPerStep} PAX = +3 BASE)`;
+        });
+
+        document.querySelectorAll("[data-tier-banner]").forEach((el) => {
+          el.textContent = `TIER ${tier.code} (${tier.name.toUpperCase()}): LIMITE MÁX. POR ATRIBUTO (BASE): +${tier.maxBase} • CUSTO: ${tier.paxPerStep} PAX / +3 BASE`;
+        });
+
+        document.querySelectorAll("[data-origin-badge]").forEach((el) => {
+          el.textContent = originMeta.text;
+          el.className = `origin-banner-pill ${originMeta.cls}`;
+        });
+
+        for (const item of JLURPG_RULES.ATTR_LIST) {
+          const d = s.attrs[item.key];
+          const total = DossierState.getAttrTotal(d);
+          const pct = Math.min(100, Math.max(0, Math.round((d.base / Math.max(1, tier.maxBase)) * 100)));
+
+          document.querySelectorAll(`[data-attr-card="${item.key}"]`).forEach((card) => {
+            const baseEl = card.querySelector(".attr-base-big");
+            const bonusEl = card.querySelector(".exp-pill.bonus");
+            const epcEl = card.querySelector(".exp-pill.epc");
+            const fillEl = card.querySelector(`[data-attr-progress="${item.key}"]`);
+            const totalEl = card.querySelector(`[data-attr-total="${item.key}"]`);
+
+            if (baseEl) {
+              baseEl.textContent = String(d.base);
+              baseEl.setAttribute("title", `Clique para ciclar Base de +3 em +3 (0 até +${tier.maxBase})`);
+              baseEl.setAttribute("aria-label", `Base de ${item.label}: ${d.base}. Clique para avançar em 3`);
+            }
+            if (bonusEl) {
+              bonusEl.textContent = formatSigned(d.bonus);
+              bonusEl.classList.toggle("negative", d.bonus < 0);
+              bonusEl.setAttribute("aria-label", `Bônus de ${item.label}: ${formatSigned(d.bonus)}`);
+            }
+            if (epcEl) {
+              epcEl.textContent = formatSigned(d.epc);
+              epcEl.setAttribute("aria-label", `EPC de ${item.label}: ${formatSigned(d.epc)}`);
+            }
+            if (fillEl) {
+              fillEl.style.width = `${pct}%`;
+            }
+            if (totalEl) {
+              totalEl.textContent = `TOTAL ${total}`;
+            }
+          });
+        }
+
+        document.querySelectorAll('[data-formula="determination"]').forEach((el) => {
+          el.textContent = `(Base ${tier.detBase} + RES + ESP)`;
+        });
+        document.querySelectorAll('[data-formula="defense"]').forEach((el) => {
+          el.textContent = `(Base ${tier.defBase} + Bônus)`;
+        });
+        document.querySelectorAll('[data-stat="determination"]').forEach((el) => {
+          el.textContent = String(stats.detMax);
+        });
+        document.querySelectorAll('[data-stat="defense"]').forEach((el) => {
+          el.textContent = String(stats.defense);
+        });
+        document.querySelectorAll('[data-stat="initiative"]').forEach((el) => {
+          el.textContent = String(stats.initiative);
+        });
+        document.querySelectorAll('[data-stat="damageReduction"]').forEach((el) => {
+          el.textContent = String(stats.damageReduction);
+        });
+
+        // Barra de integridade baseada na Determinação atual
+        const detCur = DossierState.getDetCurrent(s, stats);
+        const detPct = Math.round((detCur / Math.max(1, stats.detMax)) * 100);
+        const extraCount = (s.conditions.cansadoExtra1 ? 1 : 0) + (s.conditions.cansadoExtra2 ? 1 : 0);
+        const integrityPct = detPct;
+        let integrityCls = "";
+        if (s.conditions.nocauteado || s.conditions.ferido || detPct <= 35) integrityCls = "danger";
+        else if (s.conditions.cansado || extraCount > 0 || detPct <= 70) integrityCls = "warn";
+
+        document.querySelectorAll('[data-stat="detCurrent"]').forEach((el) => { el.textContent = String(detCur); });
+        document.querySelectorAll('[data-stat="detMaxLabel"]').forEach((el) => { el.textContent = String(stats.detMax); });
+
+        document.querySelectorAll("[data-integrity-fill]").forEach((bar) => {
+          bar.style.width = `${integrityPct}%`;
+          bar.className = `integrity-fill ${integrityCls}`.trim();
+        });
+
+        document.querySelectorAll('[data-combat-card="determination"]').forEach((card) => {
+          card.classList.toggle("alert-state", Boolean(s.conditions.ferido || s.conditions.nocauteado));
+        });
+
+        for (const cond of JLURPG_RULES.CONDITION_TRACK) {
+          const isAct = Boolean(s.conditions[cond.key]);
+          document.querySelectorAll(`[data-condition-btn="${cond.key}"]`).forEach((btn) => {
+            btn.classList.toggle("active", isAct);
+            btn.setAttribute("aria-pressed", String(isAct));
+          });
+          document.querySelectorAll(`[data-condition-state="${cond.key}"]`).forEach((st) => {
+            st.textContent = isAct ? "ATIVO" : "LIVRE";
+          });
+        }
+
+        ["cansadoExtra1", "cansadoExtra2"].forEach((key) => {
+          const isAct = Boolean(s.conditions[key]);
+          document.querySelectorAll(`[data-extra-condition="${key}"]`).forEach((btn) => {
+            btn.classList.toggle("active", isAct);
+            btn.setAttribute("aria-pressed", String(isAct));
+          });
+        });
+      }
+
+      function syncAll() {
+        syncTopBar();
+        syncSheetDynamicElements();
+      }
+
+      let toastTimer;
+      function showToast(msg) {
+        const banner = document.getElementById("toastBanner");
+        if (!banner) return;
+        banner.textContent = msg;
+        banner.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          banner.classList.remove("show");
+        }, 2400);
+      }
+
+      return {
+        autoResizeTextarea,
+        resizeAllTextareas,
+        renderFull,
+        applyTheme,
+        syncTopBar,
+        syncSheetDynamicElements,
+        syncAll,
+        showToast
+      };
+    })();
+
+    /* =========================================================================
+       MÓDULO 5: CONTROLADOR DE AÇÕES E EVENTOS
+       ========================================================================= */
+    const DossierApp = (() => {
+      let resetArmTimer;
+      function notifyPaxLimitIfNeeded() {
+        const spent = DossierState.calculatePaxSpent(DossierState.state.sheet);
+        const maxPax = Math.max(5, Number(DossierState.state.maxPax) || 40);
+        if (spent > maxPax && !DossierState.state.lastOverPaxWarned) {
+          DossierState.state.lastOverPaxWarned = true;
+          DossierView.showToast(`Atenção: gasto de PAX (${spent}/${maxPax}) excedeu o limite.`);
+        } else if (spent <= maxPax) {
+          DossierState.state.lastOverPaxWarned = false;
+        }
+      }
+
+      function setViewMode(mode) {
+        if (mode !== "light" && mode !== "dark") return;
+        DossierState.state.viewMode = mode;
+        DossierStorage.save();
+        DossierView.applyTheme();
+        DossierView.showToast(mode === "light" ? "Modo Branco ativado" : "Modo Noturno ativado");
+      }
+
+      function setMaxPax(val) {
+        DossierState.state.maxPax = DossierState.clampNum(val, 5, 999, 5);
+        const maxInput = document.getElementById("paxMaxInput");
+        if (maxInput) maxInput.value = String(DossierState.state.maxPax);
+        DossierState.state.lastOverPaxWarned = false;
+        DossierView.syncTopBar();
+        DossierStorage.save();
+      }
+
+      function stepMaxPax(delta) {
+        const next = DossierState.clampNum((Number(DossierState.state.maxPax) || 40) + delta, 5, 999, 40);
+        DossierState.state.maxPax = next;
+        DossierState.state.lastOverPaxWarned = false;
+        const input = document.getElementById("paxMaxInput");
+        if (input) input.value = String(next);
+        DossierView.syncTopBar();
+        DossierStorage.save();
+      }
+
+      function setRank(rankCode) {
+        const tier = JLURPG_RULES.THREAT_TIERS[rankCode];
+        if (!Object.hasOwn(JLURPG_RULES.THREAT_TIERS, rankCode)) return;
+
+        // Só troca o limite de PAX se o usuário não o personalizou
+        const prevTier = JLURPG_RULES.THREAT_TIERS[DossierState.state.sheet.rank];
+        const maxWasDefault = DossierState.state.maxPax === prevTier?.suggestedPax;
+        DossierState.state.sheet.rank = rankCode;
+        if (maxWasDefault) DossierState.state.maxPax = tier.suggestedPax;
+
+        let clamped = false;
+        for (const item of JLURPG_RULES.ATTR_LIST) {
+          const curBase = DossierState.state.sheet.attrs[item.key].base;
+          if (curBase > tier.maxBase) {
+            DossierState.state.sheet.attrs[item.key].base = tier.maxBase;
+            clamped = true;
+          }
+        }
+
+        DossierView.syncAll();
+        DossierStorage.save();
+
+        if (clamped) {
+          DossierView.showToast(`Tier ${rankCode}: Base ajustada ao limite +${tier.maxBase} (${DossierState.state.maxPax} PAX)`);
+        } else {
+          DossierView.showToast(`Nível de Ameaça alterado para Tier ${rankCode} (${DossierState.state.maxPax} PAX • Máx. +${tier.maxBase})`);
+        }
+      }
+
+      function updateField(fieldName, value) {
+        DossierState.state.sheet[fieldName] = value;
+        if (fieldName === "origin") {
+          DossierView.syncSheetDynamicElements();
+        }
+        DossierStorage.save();
+      }
+
+      function updateAttr(attrKey, part, delta) {
+        const target = DossierState.state.sheet.attrs[attrKey];
+        if (!target) return;
+        const tier = JLURPG_RULES.THREAT_TIERS[DossierState.state.sheet.rank] || JLURPG_RULES.THREAT_TIERS.D;
+
+        if (part === "base") {
+          const step = delta > 0 ? 3 : delta < 0 ? -3 : 0;
+          const nextBase = DossierState.clampNum((Number(target.base) || 0) + step, 0, tier.maxBase, 0);
+          if (nextBase === target.base && step > 0) {
+            DossierView.showToast(`Limite do Tier ${tier.code}: Base máxima é +${tier.maxBase}`);
+            return;
+          }
+          target.base = nextBase;
+          notifyPaxLimitIfNeeded();
+        } else if (part === "bonus") {
+          target.bonus = DossierState.clampNum((Number(target.bonus) || 0) + delta, -30, 60, 0);
+        } else if (part === "epc") {
+          target.epc = DossierState.clampNum((Number(target.epc) || 0) + delta, -30, 60, 0);
+        }
+
+        DossierView.syncAll();
+        DossierStorage.save();
+      }
+
+      function cycleAttrBase(attrKey) {
+        const target = DossierState.state.sheet.attrs[attrKey];
+        if (!target) return;
+        const tier = JLURPG_RULES.THREAT_TIERS[DossierState.state.sheet.rank] || JLURPG_RULES.THREAT_TIERS.D;
+        const current = Number(target.base) || 0;
+        const next = current + 3;
+        target.base = next > tier.maxBase ? 0 : next;
+        notifyPaxLimitIfNeeded();
+        DossierView.syncAll();
+        DossierStorage.save();
+      }
+
+      function changeDetExtra(delta) {
+        DossierState.state.sheet.detExtra = DossierState.clampNum(
+          (Number(DossierState.state.sheet.detExtra) || 0) + delta,
+          -50,
+          200,
+          0
+        );
+        DossierView.syncSheetDynamicElements();
+        DossierStorage.save();
+      }
+
+      function changeDefBonus(delta) {
+        DossierState.state.sheet.defBonus = DossierState.clampNum(
+          (Number(DossierState.state.sheet.defBonus) || 0) + delta,
+          -30,
+          60,
+          0
+        );
+        DossierView.syncSheetDynamicElements();
+        DossierStorage.save();
+      }
+
+      function changeInitBonus(delta) {
+        DossierState.state.sheet.initBonus = DossierState.clampNum(
+          (Number(DossierState.state.sheet.initBonus) || 0) + delta,
+          -30,
+          60,
+          0
+        );
+        DossierView.syncSheetDynamicElements();
+        DossierStorage.save();
+      }
+
+      function changeRdBonus(delta) {
+        DossierState.state.sheet.rdBonus = DossierState.clampNum(
+          (Number(DossierState.state.sheet.rdBonus) || 0) + delta,
+          0,
+          100,
+          0
+        );
+        DossierView.syncSheetDynamicElements();
+        DossierStorage.save();
+      }
+
+      function changeDetCurrent(delta) {
+        const s = DossierState.state.sheet;
+        const stats = DossierState.calculateCombatStats(s);
+        const next = DossierState.clampNum(DossierState.getDetCurrent(s, stats) + delta, 0, stats.detMax, stats.detMax);
+        s.detCurrent = next >= stats.detMax ? null : next;
+        DossierView.syncSheetDynamicElements();
+        DossierStorage.save();
+        if (next === 0) DossierView.showToast("Determinação zerada.");
+      }
+
+      function restoreDet() {
+        DossierState.state.sheet.detCurrent = null;
+        DossierView.syncSheetDynamicElements();
+        DossierStorage.save();
+        DossierView.showToast("Determinação restaurada ao máximo.");
+      }
+
+      function toggleCondition(condKey) {
+        const conds = DossierState.state.sheet.conditions;
+        if (!(condKey in conds)) return;
+        conds[condKey] = !conds[condKey];
+        DossierView.syncSheetDynamicElements();
+        DossierStorage.save();
+      }
+
+      function changeRoteiro(delta) {
+        DossierState.state.sheet.roteiro = DossierState.clampNum(
+          (Number(DossierState.state.sheet.roteiro) || 0) + delta,
+          0,
+          999,
+          0
+        );
+        DossierView.syncTopBar();
+        DossierStorage.save();
+      }
+
+      function toggleCrisis() {
+        DossierState.state.sheet.crisis = !DossierState.state.sheet.crisis;
+        DossierView.syncAll();
+        DossierStorage.save();
+        DossierView.showToast(
+          DossierState.state.sheet.crisis ? "Alerta de CRISE ativado!" : "Alerta de CRISE desativado."
+        );
+      }
+
+      function exportJson() {
+        const filename = DossierStorage.exportJson();
+        DossierView.showToast(`Ficha exportada: ${filename}`);
+      }
+
+      function triggerImportJson() {
+        const input = document.getElementById("importJsonInput");
+        if (input) {
+          input.value = "";
+          input.click();
+        }
+      }
+
+      function handleJsonFile(event) {
+        const file = event?.target?.files?.[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const { sheet, maxPax } = DossierStorage.parseImportedJson(String(e.target?.result || ""));
+            DossierState.state.sheet = sheet;
+            DossierState.state.maxPax = maxPax;
+            DossierState.state.resetArmed = false;
+            DossierState.state.lastOverPaxWarned = false;
+            DossierStorage.save();
+            DossierView.renderFull();
+            const labelName = sheet.heroName ? ` (${sheet.heroName})` : "";
+            DossierView.showToast(`Ficha importada com sucesso${labelName}!`);
+          } catch (err) {
+            DossierView.showToast(`Erro ao importar JSON: ${err?.message || "arquivo inválido"}`);
+          }
+        };
+        reader.onerror = () => {
+          DossierView.showToast("Não foi possível ler o arquivo selecionado.");
+        };
+        reader.readAsText(file);
+      }
+
+      function printSheet() {
+        DossierView.resizeAllTextareas();
+        window.print();
+      }
+
+      function resetSheet() {
+        if (!DossierState.state.resetArmed) {
+          DossierState.state.resetArmed = true;
+          DossierView.syncTopBar();
+          DossierView.showToast("Clique novamente em 'Confirmar Limpar' para zerar a ficha.");
+          clearTimeout(resetArmTimer);
+          resetArmTimer = setTimeout(() => {
+            DossierState.state.resetArmed = false;
+            DossierView.syncTopBar();
+          }, 4000);
+          return;
+        }
+
+        clearTimeout(resetArmTimer);
+        DossierState.state.resetArmed = false;
+        DossierState.state.lastOverPaxWarned = false;
+        DossierState.state.sheet = DossierState.createEmptySheet();
+        DossierState.state.maxPax = JLURPG_RULES.THREAT_TIERS.D.suggestedPax;
+        DossierStorage.save();
+        DossierView.renderFull();
+        DossierView.showToast("Ficha limpa e redefinida para Tier D.");
+      }
+
+      function init() {
+        let hasSaved = false;
+        try {
+          hasSaved = ["jlu_hero_dossier_v4", "jlu_hero_dossier_v3", "jlu_hero_dossier_v2"]
+            .some((k) => localStorage.getItem(k));
+        } catch (err) { /* storage indisponível */ }
+        DossierStorage.load();
+        if (!hasSaved && window.matchMedia?.("(prefers-color-scheme: light)").matches) {
+          DossierState.state.viewMode = "light";
+        }
+        DossierView.renderFull();
+      }
+
+      return {
+        init,
+        setViewMode,
+        setMaxPax,
+        stepMaxPax,
+        setRank,
+        updateField,
+        updateAttr,
+        cycleAttrBase,
+        changeDetExtra,
+        changeDetCurrent,
+        restoreDet,
+        changeDefBonus,
+        changeInitBonus,
+        changeRdBonus,
+        toggleCondition,
+        changeRoteiro,
+        toggleCrisis,
+        exportJson,
+        triggerImportJson,
+        handleJsonFile,
+        printSheet,
+        resetSheet
+      };
+    })();
+
+    window.addEventListener("DOMContentLoaded", () => {
+      DossierApp.init();
+    });
+
+    window.addEventListener("pagehide", () => DossierStorage.flush());
+
+    window.addEventListener("resize", () => {
+      DossierView.resizeAllTextareas();
+    });
+  </script>
+</body>
+</html>
