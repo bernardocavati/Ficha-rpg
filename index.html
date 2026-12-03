@@ -1675,6 +1675,36 @@
     :root { --hero-name-color: #2b5a8c; }
     html[data-theme="dark"] { --hero-name-color: #a9c7e8; }
     .hero-name-display.is-empty { color: var(--text-muted); font-size: 11px; opacity: 0.8; }
+
+    /* Guia de Combate (referência) */
+    .cg-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 8px; }
+    .cg-chip {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 10px 12px;
+      text-align: center;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-2);
+    }
+    .cg-chip strong { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-primary); }
+    .cg-chip span { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+    .cg-title {
+      margin: 20px 0 6px;
+      padding-bottom: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--dc-blue);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .cg-sub { margin: 10px 0 4px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+    .cg-table-wrap { overflow-x: auto; margin-top: 4px; }
+    .cg-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .cg-table th, .cg-table td { padding: 8px 10px; text-align: left; vertical-align: top; border: 1px solid var(--border-color); }
+    .cg-table th { background: var(--bg-surface-2); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+    .cg-table td.cg-key { min-width: 96px; font-weight: 700; color: var(--text-primary); }
   </style>
 </head>
 <body>
@@ -2528,18 +2558,78 @@
 
               <section class="section-block" style="margin-bottom: 0;">
                 <h2 class="section-title">GUIA DE COMBATE (REFERÊNCIA)</h2>
-                <div class="rules-card">
+                <div class="rules-card combat-guide">
+                  <div class="cg-chips">
+                    <div class="cg-chip"><strong>3 Ações</strong><span>Recurso por turno</span></div>
+                    <div class="cg-chip"><strong>10 + Agilidade</strong><span>Iniciativa base</span></div>
+                    <div class="cg-chip"><strong>1 Reação</strong><span>Máx. por rodada</span></div>
+                    <div class="cg-chip"><strong>Cansado → Ferido → K.O.</strong><span>Trilha de condições</span></div>
+                  </div>
+                  <h3 class="cg-title">1. FLUXO DO TURNO, AÇÕES &amp; ALCANCE</h3>
+                  <h4 class="cg-sub">Ações &amp; Iniciativa</h4>
                   <ul class="rules-list">
-                    <li><strong>• ATACAR (1 Ação):</strong> Teste de Potência ou Defesa. Dano na Determinação.</li>
-                    <li><strong>• BLOQUEAR (1 Ação):</strong> +1 Defesa por Tier até próxima tarefa.</li>
-                    <li><strong>• ESQUIVA (1 Ação):</strong> Teste de Agilidade ou bloqueio para anular dano.</li>
-                    <li><strong>• AJUDAR/MOVER (1 Ação):</strong> Auxilia aliado ou move 1 Distância.</li>
-                    <li><strong>• DEFENDER (1 Ação):</strong> +2 Defesa para aliado, -2 para você.</li>
-                    <li><strong>• COBERTURA (1 Ação):</strong> Atrapalha Inimigo. Protetor: ataque dele contra aliado tirar -5.</li>
-                    <li><strong>• DESARMAR (3 Ações):</strong> Teste Oposto para tirar arma.</li>
-                    <li><strong>• LIBERTAR (1 Ação):</strong> Teste para sair de amarras/agarrão.</li>
-                    <li><strong>• SUPERAR LIMITES (2 Ações):</strong> Marca Condição para recuperar Determinação Base.</li>
+                    <li><strong>• 3 AÇÕES/TURNO:</strong> Renovadas no início do seu Turno.</li>
+                    <li><strong>• INICIATIVA:</strong> 10 + Agilidade (1 DP gasto = +1 na Iniciativa).</li>
+                    <li><strong>• REAÇÃO:</strong> Custa 1 Ação reservada do total da Rodada (máx. 1 Reação/Rodada).</li>
                   </ul>
+                  <h4 class="cg-sub">Categorias de Alcance &amp; Custo de Movimento</h4>
+                  <ul class="rules-list">
+                    <li><strong>• ADJACENTE:</strong> Engajado na mesma zona (0 Ações).</li>
+                    <li><strong>• PRÓXIMO:</strong> Zona vizinha (1 Ação).</li>
+                    <li><strong>• AFASTADO:</strong> Extensão do campo de batalha (2 Ações).</li>
+                    <li><strong>• DISTANTE:</strong> Escala urbana / horizonte (3 Ações).</li>
+                  </ul>
+                  <h3 class="cg-title">2. TESTES DE ATAQUE, DEFESA &amp; MODALIDADES</h3>
+                  <h4 class="cg-sub">Modalidades de Ataque</h4>
+                  <ul class="rules-list">
+                    <li><strong>• ATAQUE PADRÃO (1 Ação):</strong> Rolagem normal de 1d20 + Precisão + Bônus do Tier.</li>
+                    <li><strong>• ATAQUE CONCENTRADO (2 Ações):</strong> Teste com Vantagem.</li>
+                    <li><strong>• ATAQUE TOTAL (3 Ações):</strong> Considera o d20 como 20 fixo.</li>
+                  </ul>
+                  <h4 class="cg-sub">Ataques Múltiplos &amp; Página Dupla</h4>
+                  <ul class="rules-list">
+                    <li><strong>• PENALIDADE MÚLTIPLA:</strong> 1º ataque: 0 | 2º: -5 | 3º: -10 | 4º: -15.</li>
+                    <li><strong>• PÁGINA DUPLA (CRÍTICO):</strong> 20 natural ou superar a Defesa por 10+. Dobra os dados de dano.</li>
+                    <li><strong>• REAÇÕES DEFENSIVAS:</strong> Esquiva (Defesa + Agilidade) | Bloqueio (Defesa + Resistência).</li>
+                  </ul>
+                  <h3 class="cg-title">3. CÁLCULO DE DANO POR CATEGORIA</h3>
+                  <div class="cg-table-wrap">
+                    <table class="cg-table">
+                      <thead><tr><th>Tipo de Dano</th><th>Atributo somado ao dado de dano do Tier</th><th>Regra especial</th></tr></thead>
+                      <tbody>
+                        <tr><td class="cg-key">Físico (Corpo a Corpo / Desarmado)</td><td>Potência</td><td>Aplica-se a socos, chutes e armas brancas.</td></tr>
+                        <tr><td class="cg-key">Físico / Elemental (À Distância)</td><td>Nenhum (0)</td><td>Armas de fogo, arcos ou rajadas à distância não somam atributo por padrão.</td></tr>
+                        <tr><td class="cg-key">Mágico</td><td>Espírito</td><td>Somado a feitiços, rituais e artefatos místicos.</td></tr>
+                        <tr><td class="cg-key">Psíquico</td><td>Mente</td><td>Ataques mentais e telepáticos que ignoram Redução de Dano física.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <h3 class="cg-title">4. DETERMINAÇÃO, CONDIÇÕES &amp; SOBREVIVÊNCIA</h3>
+                  <h4 class="cg-sub">Determinação (DP) &amp; Anulação</h4>
+                  <ul class="rules-list">
+                    <li><strong>• TOTAL DE DP:</strong> Base do Tier + Resistência + Espírito.</li>
+                    <li><strong>• ANULAR DANO VOLUNTÁRIO:</strong> O herói pode optar por marcar 1 Condição para ignorar todo o dano de um único ataque.</li>
+                    <li><strong>• SEM DP (0 DP):</strong> Fica Vulnerável; qualquer dano obriga a marcar Condição.</li>
+                  </ul>
+                  <h4 class="cg-sub">Trilha de Condições</h4>
+                  <ul class="rules-list">
+                    <li><strong>• CANSADO:</strong> Primeiro alerta (sem penalidade mecânica).</li>
+                    <li><strong>• FERIDO:</strong> Sofre Desvantagem em todas as rolagens de d20.</li>
+                    <li><strong>• K.O.:</strong> Personagem inconsciente/nocauteado.</li>
+                    <li><strong>• PÁGINA DUPLA A 0 DP:</strong> Nocaute (K.O.) imediato.</li>
+                  </ul>
+                  <h3 class="cg-title">5. EFEITOS DE STATUS DE COMBATE</h3>
+                  <div class="cg-table-wrap">
+                    <table class="cg-table">
+                      <thead><tr><th>Status</th><th>Efeito mecânico na mesa</th><th>Status</th><th>Efeito mecânico na mesa</th></tr></thead>
+                      <tbody>
+                        <tr><td class="cg-key">Atordoado</td><td>Perde 1 Ação durante o seu Turno.</td><td class="cg-key">Imobilizado</td><td>Não pode se deslocar/mover.</td></tr>
+                        <tr><td class="cg-key">Caído</td><td>Gasta 1 Ação para levantar; ataca com Desvantagem.</td><td class="cg-key">Lento</td><td>Ações de Movimento custam +1 Ação.</td></tr>
+                        <tr><td class="cg-key">Cego</td><td>Desvantagem em ações que dependem da visão.</td><td class="cg-key">Vulnerável</td><td>Qualquer dano obriga a marcar Condição.</td></tr>
+                        <tr><td class="cg-key">Abalado</td><td>Desvantagem em testes de Mente e Espírito.</td><td class="cg-key">Enfraquecido</td><td>Desvantagem em testes de Potência.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </section>
             </div>
