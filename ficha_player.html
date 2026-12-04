@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="dark" data-palette="default">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -1705,29 +1705,361 @@
     .cg-table th, .cg-table td { padding: 8px 10px; text-align: left; vertical-align: top; border: 1px solid var(--border-color); }
     .cg-table th { background: var(--bg-surface-2); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
     .cg-table td.cg-key { min-width: 96px; font-weight: 700; color: var(--text-primary); }
+
+
+    /* Determinação acima do máximo = roxo */
+    :root { --dc-purple: #7c3aed; }
+    html[data-theme="dark"] { --dc-purple: #a78bfa; }
+    .combat-stat-value.over { color: var(--dc-purple); }
+    .integrity-fill.over { background: var(--dc-purple); }
+
+    .action-ghost-btn.icon-only { display: inline-flex; align-items: center; justify-content: center; padding-left: 12px; padding-right: 12px; }
+
+    button.campaign-tag { cursor: pointer; font-family: var(--font-sans); }
+    button.campaign-tag:hover { filter: brightness(1.12); }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      flex: none;
+      padding: 0;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .theme-toggle:hover { background: var(--bg-surface-3); }
+    .theme-toggle .theme-icon-sun { display: none; }
+    .theme-toggle .theme-icon-moon { display: block; }
+    html[data-theme="light"] .theme-toggle .theme-icon-sun { display: block; }
+    html[data-theme="light"] .theme-toggle .theme-icon-moon { display: none; }
+
+    /* =========================================================================
+       12. TEMAS DE COR (cada um com versão branca e noturna)
+       ========================================================================= */
+    html[data-palette="dracula"] {
+      --bg-canvas: #f3eed9;
+      --bg-surface: #fffbeb;
+      --bg-surface-2: #f7f1d8;
+      --bg-surface-3: #ece5c8;
+      --bg-input: #fffdf3;
+      --text-primary: #1f1f1f;
+      --text-secondary: #4b4b55;
+      --text-muted: #6c6650;
+      --border-color: rgba(31,31,31,0.14);
+      --border-strong: rgba(31,31,31,0.26);
+      --dc-blue: #644ac9;
+      --dc-blue-soft: rgba(100,74,201,0.12);
+      --dc-gold: #a3144d;
+      --dc-gold-soft: rgba(163,20,77,0.12);
+      --tier-accent-end: #a3144d;
+      --tier-glow: rgba(100,74,201,0.14);
+      --grid-dot: rgba(100,74,201,0.07);
+      --on-accent: #ffffff;
+      --hero-name-color: #644ac9;
+      --dc-crimson: #cb3a2a;
+      --dc-crimson-soft: rgba(203,58,42,0.12);
+      --dc-emerald: #14710a;
+      --dc-emerald-soft: rgba(20,113,10,0.14);
+      --pal-end: #a3144d;
+      --pal-glow: rgba(100,74,201,0.14);
+    }
+    html[data-palette="dracula"][data-theme="dark"] {
+      --bg-canvas: #1e1f29;
+      --bg-surface: #282a36;
+      --bg-surface-2: #303241;
+      --bg-surface-3: #44475a;
+      --bg-input: #21222c;
+      --text-primary: #f8f8f2;
+      --text-secondary: #c5c9e3;
+      --text-muted: #8c97c4;
+      --border-color: rgba(189,147,249,0.18);
+      --border-strong: rgba(189,147,249,0.34);
+      --dc-blue: #bd93f9;
+      --dc-blue-soft: rgba(189,147,249,0.16);
+      --dc-gold: #ff79c6;
+      --dc-gold-soft: rgba(255,121,198,0.15);
+      --tier-accent-end: #ff79c6;
+      --tier-glow: rgba(189,147,249,0.18);
+      --grid-dot: rgba(189,147,249,0.08);
+      --on-accent: #282a36;
+      --hero-name-color: #bd93f9;
+      --dc-crimson: #ff5555;
+      --dc-crimson-soft: rgba(255,85,85,0.16);
+      --dc-emerald: #50fa7b;
+      --dc-emerald-soft: rgba(80,250,123,0.14);
+      --pal-end: #ff79c6;
+      --pal-glow: rgba(189,147,249,0.18);
+    }
+    html[data-palette="green"] {
+      --bg-canvas: #eaf5ee;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f1f9f4;
+      --bg-surface-3: #dcefe3;
+      --bg-input: #f6fbf8;
+      --text-primary: #0f2a1c;
+      --text-secondary: #3d5a49;
+      --text-muted: #5b7767;
+      --border-color: rgba(15,60,35,0.14);
+      --border-strong: rgba(15,60,35,0.26);
+      --dc-blue: #15803d;
+      --dc-blue-soft: rgba(21,128,61,0.12);
+      --dc-gold: #4d7c0f;
+      --dc-gold-soft: rgba(77,124,15,0.14);
+      --tier-accent-end: #22c55e;
+      --tier-glow: rgba(21,128,61,0.12);
+      --grid-dot: rgba(21,128,61,0.07);
+      --on-accent: #ffffff;
+      --hero-name-color: #15803d;
+      --pal-end: #22c55e;
+      --pal-glow: rgba(21,128,61,0.12);
+    }
+    html[data-palette="green"][data-theme="dark"] {
+      --bg-canvas: #06120d;
+      --bg-surface: #0b1c14;
+      --bg-surface-2: #11271b;
+      --bg-surface-3: #183624;
+      --bg-input: #08150f;
+      --text-primary: #ecfdf5;
+      --text-secondary: #9ec5b0;
+      --text-muted: #6f9a84;
+      --border-color: rgba(110,231,183,0.16);
+      --border-strong: rgba(110,231,183,0.30);
+      --dc-blue: #4ade80;
+      --dc-blue-soft: rgba(74,222,128,0.14);
+      --dc-gold: #a3e635;
+      --dc-gold-soft: rgba(163,230,53,0.14);
+      --tier-accent-end: #16a34a;
+      --tier-glow: rgba(74,222,128,0.14);
+      --grid-dot: rgba(110,231,183,0.07);
+      --on-accent: #06120d;
+      --hero-name-color: #4ade80;
+      --pal-end: #16a34a;
+      --pal-glow: rgba(74,222,128,0.14);
+    }
+    html[data-palette="pink"] {
+      --bg-canvas: #fbeef5;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #fdf2f8;
+      --bg-surface-3: #fbe0ee;
+      --bg-input: #fff7fb;
+      --text-primary: #3b0a24;
+      --text-secondary: #6b3a55;
+      --text-muted: #86506b;
+      --border-color: rgba(80,10,50,0.14);
+      --border-strong: rgba(80,10,50,0.26);
+      --dc-blue: #be185d;
+      --dc-blue-soft: rgba(190,24,93,0.12);
+      --dc-gold: #e11d48;
+      --dc-gold-soft: rgba(225,29,72,0.12);
+      --tier-accent-end: #ec4899;
+      --tier-glow: rgba(190,24,93,0.12);
+      --grid-dot: rgba(190,24,93,0.06);
+      --on-accent: #ffffff;
+      --hero-name-color: #be185d;
+      --pal-end: #ec4899;
+      --pal-glow: rgba(190,24,93,0.12);
+    }
+    html[data-palette="pink"][data-theme="dark"] {
+      --bg-canvas: #14070f;
+      --bg-surface: #1f0d19;
+      --bg-surface-2: #2a1223;
+      --bg-surface-3: #3a1a31;
+      --bg-input: #190a14;
+      --text-primary: #fdf2f8;
+      --text-secondary: #d4a5c3;
+      --text-muted: #b07e9c;
+      --border-color: rgba(244,114,182,0.18);
+      --border-strong: rgba(244,114,182,0.32);
+      --dc-blue: #f472b6;
+      --dc-blue-soft: rgba(244,114,182,0.15);
+      --dc-gold: #fda4af;
+      --dc-gold-soft: rgba(253,164,175,0.15);
+      --tier-accent-end: #db2777;
+      --tier-glow: rgba(244,114,182,0.16);
+      --grid-dot: rgba(244,114,182,0.07);
+      --on-accent: #14070f;
+      --hero-name-color: #f472b6;
+      --pal-end: #db2777;
+      --pal-glow: rgba(244,114,182,0.16);
+    }
+    html[data-palette="purple"] {
+      --bg-canvas: #f1edfb;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f6f3fd;
+      --bg-surface-3: #e6defa;
+      --bg-input: #faf8ff;
+      --text-primary: #1e1245;
+      --text-secondary: #4c3f7a;
+      --text-muted: #6a5c9b;
+      --border-color: rgba(40,20,100,0.14);
+      --border-strong: rgba(40,20,100,0.26);
+      --dc-blue: #6d28d9;
+      --dc-blue-soft: rgba(109,40,217,0.12);
+      --dc-gold: #9333ea;
+      --dc-gold-soft: rgba(147,51,234,0.12);
+      --tier-accent-end: #8b5cf6;
+      --tier-glow: rgba(109,40,217,0.12);
+      --grid-dot: rgba(109,40,217,0.06);
+      --on-accent: #ffffff;
+      --hero-name-color: #6d28d9;
+      --pal-end: #8b5cf6;
+      --pal-glow: rgba(109,40,217,0.12);
+    }
+    html[data-palette="purple"][data-theme="dark"] {
+      --bg-canvas: #0d0a1a;
+      --bg-surface: #15102a;
+      --bg-surface-2: #1d1638;
+      --bg-surface-3: #2a2050;
+      --bg-input: #110d22;
+      --text-primary: #f5f3ff;
+      --text-secondary: #b7aee0;
+      --text-muted: #8e84c4;
+      --border-color: rgba(167,139,250,0.20);
+      --border-strong: rgba(167,139,250,0.34);
+      --dc-blue: #a78bfa;
+      --dc-blue-soft: rgba(167,139,250,0.16);
+      --dc-gold: #d8b4fe;
+      --dc-gold-soft: rgba(216,180,254,0.15);
+      --tier-accent-end: #7c3aed;
+      --tier-glow: rgba(167,139,250,0.16);
+      --grid-dot: rgba(167,139,250,0.08);
+      --on-accent: #0d0a1a;
+      --hero-name-color: #a78bfa;
+      --pal-end: #7c3aed;
+      --pal-glow: rgba(167,139,250,0.16);
+    }
+    html[data-palette="yellow"] {
+      --bg-canvas: #fbf6dc;
+      --bg-surface: #fffef7;
+      --bg-surface-2: #fdf8e1;
+      --bg-surface-3: #f6edc0;
+      --bg-input: #fffdf0;
+      --text-primary: #2b2300;
+      --text-secondary: #5c4d12;
+      --text-muted: #7a6a22;
+      --border-color: rgba(80,60,0,0.16);
+      --border-strong: rgba(80,60,0,0.28);
+      --dc-blue: #a16207;
+      --dc-blue-soft: rgba(161,98,7,0.12);
+      --dc-gold: #b45309;
+      --dc-gold-soft: rgba(180,83,9,0.12);
+      --tier-accent-end: #eab308;
+      --tier-glow: rgba(202,138,4,0.14);
+      --grid-dot: rgba(161,98,7,0.07);
+      --on-accent: #ffffff;
+      --hero-name-color: #a16207;
+      --pal-end: #eab308;
+      --pal-glow: rgba(202,138,4,0.14);
+    }
+    html[data-palette="yellow"][data-theme="dark"] {
+      --bg-canvas: #120f03;
+      --bg-surface: #1c1706;
+      --bg-surface-2: #261f0a;
+      --bg-surface-3: #352b0f;
+      --bg-input: #161204;
+      --text-primary: #fefce8;
+      --text-secondary: #d9cf9a;
+      --text-muted: #b3a56a;
+      --border-color: rgba(250,204,21,0.18);
+      --border-strong: rgba(250,204,21,0.32);
+      --dc-blue: #facc15;
+      --dc-blue-soft: rgba(250,204,21,0.15);
+      --dc-gold: #fbbf24;
+      --dc-gold-soft: rgba(251,191,36,0.15);
+      --tier-accent-end: #ca8a04;
+      --tier-glow: rgba(250,204,21,0.16);
+      --grid-dot: rgba(250,204,21,0.07);
+      --on-accent: #120f03;
+      --hero-name-color: #facc15;
+      --pal-end: #ca8a04;
+      --pal-glow: rgba(250,204,21,0.16);
+    }
+    html[data-palette]:not([data-palette="default"]) .sheet-instance[data-rank="D"],
+    html[data-palette]:not([data-palette="default"]) .sheet-instance[data-rank="C"],
+    html[data-palette]:not([data-palette="default"]) .sheet-instance[data-rank="B"],
+    html[data-palette]:not([data-palette="default"]) .sheet-instance[data-rank="A"] {
+      --tier-accent-end: var(--pal-end);
+      --tier-glow: var(--pal-glow);
+    }
+    html[data-palette]:not([data-palette="default"]) .pax-step-btn:hover,
+    html[data-palette]:not([data-palette="default"]) .mini-round-btn:hover,
+    html[data-palette]:not([data-palette="default"]) .stepper-btn:hover,
+    html[data-palette]:not([data-palette="default"]) .toast-banner,
+    html[data-palette]:not([data-palette="default"]) .rank-btn.active { color: var(--on-accent); }
+
+    /* Seletor de tema de cores */
+    .palette-menu-wrap { position: relative; display: inline-flex; }
+    .palette-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 190px;
+      padding: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+    }
+    .palette-menu[hidden] { display: none; }
+    .palette-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-primary);
+      font: 600 0.8rem var(--font-sans);
+      text-align: left;
+      cursor: pointer;
+    }
+    .palette-option:hover { background: var(--bg-surface-2); }
+    .palette-option.active { background: var(--dc-blue-soft); }
+    .palette-swatch { flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--sw); border: 1px solid var(--border-strong); }
+    .palette-check { margin-left: auto; opacity: 0; color: var(--dc-blue); font-weight: 800; }
+    .palette-option.active .palette-check { opacity: 1; }
+
+    /* Barra superior uniforme: controles centralizados, sem canto vazio */
+    .top-bar-inner { justify-content: center; }
+    .top-bar-inner .telemetry-cluster { width: 100%; justify-content: center; }
+    .campaign-toggle.is-on {
+      color: var(--dc-emerald);
+      border-color: var(--dc-emerald);
+      background: var(--dc-emerald-soft);
+    }
   </style>
 </head>
 <body>
   <!-- BARRA SUPERIOR DE CONTROLE GLOBAL -->
   <header class="top-command-bar" aria-label="Barra de comandos do dossiê">
     <div class="top-bar-inner">
-      <div class="brand-cluster">
-        <div class="dc-star-badge">
-          <span class="dot" aria-hidden="true"></span>
-          DC • JLU DOSSIÊ
-        </div>
-
-        <div class="mode-switcher" role="group" aria-label="Modo de visualização">
-          <button type="button" class="mode-btn" id="btnModeLight" aria-pressed="false" onclick="DossierApp.setViewMode('light')">
-            ☀️ Modo Branco
-          </button>
-          <button type="button" class="mode-btn" id="btnModeDark" aria-pressed="true" onclick="DossierApp.setViewMode('dark')">
-            🌙 Modo Noturno
-          </button>
-        </div>
-      </div>
-
       <div class="telemetry-cluster">
+        <button type="button" class="theme-toggle" id="themeToggleBtn" title="Alternar tema" aria-label="Alternar entre modo branco e noturno"
+          onclick="DossierApp.setViewMode(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')"><svg class="theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+
+        <div class="palette-menu-wrap">
+          <button type="button" class="theme-toggle" id="paletteBtn" title="Escolher tema de cores" aria-label="Escolher tema de cores" aria-haspopup="true" aria-expanded="false" onclick="DossierApp.togglePaletteMenu(event)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.3-.5-.8-.5-1.2 0-1.1.9-2 2-2h2.3a3.7 3.7 0 0 0 3.7-3.7C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></button>
+          <div class="palette-menu" id="paletteMenu" role="menu" aria-label="Temas de cores" hidden>
+            <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-option="default" onclick="DossierApp.setPalette('default')"><span class="palette-swatch" style="--sw: #38bdf8;"></span>Default<span class="palette-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-option="dracula" onclick="DossierApp.setPalette('dracula')"><span class="palette-swatch" style="--sw: #bd93f9;"></span>Dracula<span class="palette-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-option="green" onclick="DossierApp.setPalette('green')"><span class="palette-swatch" style="--sw: #4ade80;"></span>Verde<span class="palette-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-option="pink" onclick="DossierApp.setPalette('pink')"><span class="palette-swatch" style="--sw: #f472b6;"></span>Rosa<span class="palette-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-option="purple" onclick="DossierApp.setPalette('purple')"><span class="palette-swatch" style="--sw: #a78bfa;"></span>Roxo<span class="palette-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-option="yellow" onclick="DossierApp.setPalette('yellow')"><span class="palette-swatch" style="--sw: #facc15;"></span>Amarelo<span class="palette-check" aria-hidden="true">✓</span></button>
+          </div>
+        </div>
+
         <div class="pax-pill">
           <span class="pax-label">PAX</span>
           <span class="pax-counter-box" id="paxCounterBox">
@@ -1755,10 +2087,11 @@
         </button>
 
         <div class="file-actions-group" aria-label="Ações de arquivo e impressão">
-          <button type="button" class="action-ghost-btn" onclick="DossierApp.exportJson()">⬇ Baixar Ficha</button>
-          <button type="button" class="action-ghost-btn" onclick="DossierApp.triggerImportJson()">⬆ Importar Ficha</button>
-          <button type="button" class="action-ghost-btn" onclick="DossierApp.printSheet()">🖨️ Imprimir / PDF</button>
+          <button type="button" class="action-ghost-btn icon-only" onclick="DossierApp.exportJson()" title="Baixar ficha" aria-label="Baixar ficha"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></button>
+          <button type="button" class="action-ghost-btn icon-only" onclick="DossierApp.triggerImportJson()" title="Importar ficha" aria-label="Importar ficha"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/></svg></button>
+          <button type="button" class="action-ghost-btn" onclick="DossierApp.printSheet()">Imprimir Ficha</button>
           <button type="button" class="action-ghost-btn" id="resetSheetBtn" onclick="DossierApp.resetSheet()">↺ Limpar</button>
+          <button type="button" class="action-ghost-btn icon-only campaign-toggle" id="btnCampaign" aria-pressed="false" onclick="CampaignSync.toggle()" title="Campanha (offline) — compartilhar ficha com o mestre" aria-label="Campanha (offline) — compartilhar ficha com o mestre"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></button>
           <input type="file" id="importJsonInput" accept="application/json,.json" style="display: none;" onchange="DossierApp.handleJsonFile(event)" />
         </div>
       </div>
@@ -1814,13 +2147,15 @@
       THREAT_TIERS: {
         D: {
           code: "D",
-          name: "Ano Um",
+          name: "Vigilante Iniciante",
           maxBase: 6,
           suggestedPax: 40,
           paxPerStep: 5,
           detBase: 12,
           defBase: 15,
-          label: "Tier D (Ano Um) • 40 PAX • Limite Base +6"
+          attackBonus: 1,
+          damageDie: "1d6",
+          label: "Tier D (Vigilante Iniciante) • 40 PAX • Limite Base +6"
         },
         C: {
           code: "C",
@@ -1830,37 +2165,45 @@
           paxPerStep: 5,
           detBase: 15,
           defBase: 18,
+          attackBonus: 2,
+          damageDie: "1d6",
           label: "Tier C (Herói Local) • 60 PAX • Limite Base +9"
         },
         B: {
           code: "B",
-          name: "Titãs",
+          name: "Nível Nacional",
           maxBase: 12,
           suggestedPax: 100,
           paxPerStep: 5,
           detBase: 20,
           defBase: 21,
-          label: "Tier B (Titãs) • 100 PAX • Limite Base +12"
+          attackBonus: 3,
+          damageDie: "1d8",
+          label: "Tier B (Nível Nacional) • 100 PAX • Limite Base +12"
         },
         A: {
           code: "A",
-          name: "Melhores do Mundo",
+          name: "Nível Global",
           maxBase: 18,
           suggestedPax: 150,
           paxPerStep: 5,
           detBase: 30,
           defBase: 25,
-          label: "Tier A (Melhores do Mundo) • 150 PAX • Limite Base +18"
+          attackBonus: 4,
+          damageDie: "1d8",
+          label: "Tier A (Nível Global) • 150 PAX • Limite Base +18"
         },
         S: {
           code: "S",
-          name: "Lendas",
+          name: "Lendário / Cósmico",
           maxBase: 21,
           suggestedPax: 250,
           paxPerStep: 10,
           detBase: 50,
           defBase: 30,
-          label: "Tier S (Lendas) • 250+ PAX • Limite Base +21"
+          attackBonus: 5,
+          damageDie: "1d12",
+          label: "Tier S (Lendário / Cósmico) • 250+ PAX • Limite Base +21"
         }
       },
       ATTR_LIST: [
@@ -1893,6 +2236,8 @@
     /* =========================================================================
        MÓDULO 2: ESTADO, VALIDAÇÃO E CÁLCULOS MECÂNICOS
        ========================================================================= */
+    const PALETTE_IDS = ["default", "dracula", "green", "pink", "purple", "yellow"];
+
     const DossierState = (() => {
       function createEmptySheet() {
         return {
@@ -1936,6 +2281,7 @@
 
       const state = {
         viewMode: "dark",
+        palette: "default",
         maxPax: 40,
         sheet: createEmptySheet(),
         resetArmed: false,
@@ -2047,7 +2393,7 @@
       // Determinação atual (null = cheia, acompanha o máximo)
       function getDetCurrent(sheet = state.sheet, stats = calculateCombatStats(sheet)) {
         if (sheet.detCurrent === null || sheet.detCurrent === undefined) return stats.detMax;
-        return Math.max(0, Math.min(stats.detMax, Number(sheet.detCurrent) || 0));
+        return Math.max(0, Math.min(999, Number(sheet.detCurrent) || 0));
       }
 
       return {
@@ -2073,11 +2419,13 @@
 
       function saveNow() {
         clearTimeout(saveTimer);
+        if (window.CampaignSync) window.CampaignSync.push();
         try {
           localStorage.setItem(
             STORAGE_KEY,
             JSON.stringify({
               viewMode: DossierState.state.viewMode,
+              palette: DossierState.state.palette,
               maxPax: DossierState.state.maxPax,
               sheet: DossierState.state.sheet
             })
@@ -2105,6 +2453,9 @@
           const parsed = JSON.parse(raw);
           if (parsed.viewMode === "light" || parsed.viewMode === "dark") {
             DossierState.state.viewMode = parsed.viewMode;
+          }
+          if (PALETTE_IDS.includes(parsed.palette)) {
+            DossierState.state.palette = parsed.palette;
           }
           if (parsed.maxPax) {
             DossierState.state.maxPax = DossierState.clampNum(parsed.maxPax, 5, 999, 40);
@@ -2234,10 +2585,6 @@
         const tier = stats.tier;
         const originMeta = getOriginBadgeMeta(s.origin);
         const detCur = DossierState.getDetCurrent(s, stats);
-        const editionText =
-          themeMode === "dark"
-            ? "🌙 Modo Noturno • Batcave Edition"
-            : "☀️ Modo Branco • Watchtower Edition";
 
         const originOptionsHTML = [
           `<option value="">— SELECIONE A ORIGEM —</option>`,
@@ -2326,11 +2673,6 @@
         return `
           <article class="sheet-instance ${s.crisis ? "crisis-active" : ""}" id="${instanceId}" data-sheet-theme="${themeMode}" data-rank="${s.rank}">
             <div class="dossier-card">
-              <div class="edition-tag-row">
-                <span class="edition-pill" data-edition-pill>${editionText}</span>
-                <span class="origin-banner-pill ${originMeta.cls}" data-origin-badge>${escapeHTML(originMeta.text)}</span>
-              </div>
-
               <!-- CABEÇALHO DO DOSSIÊ -->
               <header class="dossier-header">
                 <div>
@@ -2438,7 +2780,7 @@
                       <span class="combat-stat-label">DETERMINAÇÃO</span>
                       <span class="combat-stat-formula" data-formula="determination">(Base ${tier.detBase} + RES + ESP)</span>
                       <div class="det-controls det-stacked">
-                        <span class="combat-stat-value" aria-live="polite" title="Determinação atual / máxima"><span data-stat="detCurrent">${detCur}</span> / <span data-stat="detMaxLabel">${stats.detMax}</span></span>
+                        <span class="combat-stat-value${detCur > stats.detMax ? " over" : ""}" data-det-value aria-live="polite" title="Determinação atual / máxima"><span data-stat="detCurrent">${detCur}</span> / <span data-stat="detMaxLabel">${stats.detMax}</span></span>
                         <div class="det-buttons">
                           <button type="button" class="mini-round-btn" onclick="DossierApp.changeDetCurrent(-1)" aria-label="Diminuir Determinação atual">−</button>
                           <button type="button" class="mini-round-btn" onclick="DossierApp.changeDetCurrent(1)" aria-label="Aumentar Determinação atual">+</button>
@@ -2480,6 +2822,20 @@
                         <button type="button" class="mini-round-btn" onclick="DossierApp.changeRdBonus(1)" aria-label="Aumentar Redução de Dano">+</button>
                       </div>
                       <span class="combat-note-caption">Resistência não fornece RD passiva.</span>
+                    </div>
+
+                    <div class="combat-stat-card" data-combat-card="attack-bonus">
+                      <span class="combat-stat-label">BÔNUS DE ATAQUE</span>
+                      <span class="combat-stat-formula">1d20 + PRECISÃO + Bônus do Tier</span>
+                      <span class="combat-stat-value neutral" data-stat="attackBonus" aria-live="polite">+${tier.attackBonus}</span>
+                      <span class="combat-note-caption" data-attack-caption>Bônus do Tier ${tier.code}</span>
+                    </div>
+
+                    <div class="combat-stat-card combat-die-card" data-combat-card="damage-die">
+                      <span class="combat-stat-label">DADO DE DANO</span>
+                      <span class="combat-stat-formula" data-die-formula>Definido pelo Tier ${tier.code}</span>
+                      <span class="combat-stat-value neutral" data-stat="damageDie" aria-live="polite">${tier.damageDie}</span>
+                      <span class="combat-note-caption">Role este dado ao causar dano e some o atributo da categoria de dano.</span>
                     </div>
                   </div>
 
@@ -2565,6 +2921,15 @@
                     <div class="cg-chip"><strong>1 Reação</strong><span>Máx. por rodada</span></div>
                     <div class="cg-chip"><strong>Cansado → Ferido → K.O.</strong><span>Trilha de condições</span></div>
                   </div>
+                  <h3 class="cg-title">TABELA DE TIER</h3>
+                  <div class="cg-table-wrap">
+                    <table class="cg-table">
+                      <thead><tr><th>Tier</th><th>Escala</th><th>Bônus de Ataque</th><th>Defesa Base</th><th>Dado de Dano Base</th></tr></thead>
+                      <tbody>
+                        ${Object.values(JLURPG_RULES.THREAT_TIERS).map((t) => `<tr><td class="cg-key">Tier ${t.code}</td><td>${t.name}</td><td>+${t.attackBonus}</td><td>${t.defBase}</td><td>${t.damageDie}</td></tr>`).join("")}
+                      </tbody>
+                    </table>
+                  </div>
                   <h3 class="cg-title">1. FLUXO DO TURNO, AÇÕES &amp; ALCANCE</h3>
                   <h4 class="cg-sub">Ações &amp; Iniciativa</h4>
                   <ul class="rules-list">
@@ -2649,19 +3014,25 @@
 
       function applyThemeControls(mode) {
         document.documentElement.setAttribute("data-theme", mode);
-        const lightBtn = document.getElementById("btnModeLight");
-        const darkBtn = document.getElementById("btnModeDark");
-        if (lightBtn) {
-          lightBtn.classList.toggle("active", mode === "light");
-          lightBtn.setAttribute("aria-pressed", String(mode === "light"));
-        }
-        if (darkBtn) {
-          darkBtn.classList.toggle("active", mode === "dark");
-          darkBtn.setAttribute("aria-pressed", String(mode === "dark"));
+        const themeBtn = document.getElementById("themeToggleBtn");
+        if (themeBtn) {
+          const next = mode === "dark" ? "Modo Branco" : "Modo Noturno";
+          themeBtn.title = `Mudar para ${next}`;
+          themeBtn.setAttribute("aria-label", `Mudar para ${next}`);
         }
         document.querySelectorAll(".sheet-instance").forEach((inst) => inst.setAttribute("data-sheet-theme", mode));
         document.querySelectorAll("[data-edition-pill]").forEach((el) => {
           el.textContent = mode === "dark" ? "🌙 Modo Noturno • Batcave Edition" : "☀️ Modo Branco • Watchtower Edition";
+        });
+      }
+
+      function applyPalette() {
+        const pal = PALETTE_IDS.includes(DossierState.state.palette) ? DossierState.state.palette : "default";
+        document.documentElement.setAttribute("data-palette", pal);
+        document.querySelectorAll("[data-palette-option]").forEach((btn) => {
+          const on = btn.getAttribute("data-palette-option") === pal;
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-checked", String(on));
         });
       }
 
@@ -2744,6 +3115,19 @@
           el.textContent = tier.label;
         });
 
+        document.querySelectorAll('[data-stat="attackBonus"]').forEach((el) => {
+          el.textContent = `+${tier.attackBonus}`;
+        });
+        document.querySelectorAll("[data-attack-caption]").forEach((el) => {
+          el.textContent = `Bônus do Tier ${tier.code}`;
+        });
+        document.querySelectorAll('[data-stat="damageDie"]').forEach((el) => {
+          el.textContent = tier.damageDie;
+        });
+        document.querySelectorAll("[data-die-formula]").forEach((el) => {
+          el.textContent = `Definido pelo Tier ${tier.code}`;
+        });
+
         document.querySelectorAll("[data-attr-section-title]").forEach((el) => {
           el.textContent = `ATRIBUTOS (${tier.paxPerStep} PAX = +3 BASE)`;
         });
@@ -2815,12 +3199,15 @@
         const detCur = DossierState.getDetCurrent(s, stats);
         const detPct = Math.round((detCur / Math.max(1, stats.detMax)) * 100);
         const extraCount = (s.conditions.cansadoExtra1 ? 1 : 0) + (s.conditions.cansadoExtra2 ? 1 : 0);
-        const integrityPct = detPct;
+        const detOver = detCur > stats.detMax;
+        const integrityPct = Math.min(100, detPct);
         let integrityCls = "";
-        if (s.conditions.nocauteado || s.conditions.ferido || detPct <= 35) integrityCls = "danger";
+        if (detOver) integrityCls = "over";
+        else if (s.conditions.nocauteado || s.conditions.ferido || detPct <= 35) integrityCls = "danger";
         else if (s.conditions.cansado || extraCount > 0 || detPct <= 70) integrityCls = "warn";
 
         document.querySelectorAll('[data-stat="detCurrent"]').forEach((el) => { el.textContent = String(detCur); });
+        document.querySelectorAll("[data-det-value]").forEach((el) => { el.classList.toggle("over", detOver); });
         document.querySelectorAll('[data-stat="detMaxLabel"]').forEach((el) => { el.textContent = String(stats.detMax); });
 
         document.querySelectorAll("[data-integrity-fill]").forEach((bar) => {
@@ -2873,6 +3260,7 @@
         autoResizeTextarea,
         resizeAllTextareas,
         renderFull,
+        applyPalette,
         syncPhoto,
         applyTheme,
         syncTopBar,
@@ -3049,6 +3437,30 @@
         DossierStorage.save();
       }
 
+      function closePaletteMenu() {
+        const menu = document.getElementById("paletteMenu");
+        const btn = document.getElementById("paletteBtn");
+        if (menu) menu.hidden = true;
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      }
+
+      function togglePaletteMenu(ev) {
+        if (ev) ev.stopPropagation();
+        const menu = document.getElementById("paletteMenu");
+        const btn = document.getElementById("paletteBtn");
+        if (!menu) return;
+        menu.hidden = !menu.hidden;
+        if (btn) btn.setAttribute("aria-expanded", String(!menu.hidden));
+      }
+
+      function setPalette(id) {
+        if (!PALETTE_IDS.includes(id)) return;
+        DossierState.state.palette = id;
+        DossierView.applyPalette();
+        DossierStorage.save();
+        closePaletteMenu();
+      }
+
       function pickPhoto() {
         document.querySelector("[data-photo-input]")?.click();
       }
@@ -3097,6 +3509,7 @@
           DossierState.state.sheet.photo = data;
           DossierView.syncPhoto();
           DossierStorage.save();
+          if (window.CampaignSync) window.CampaignSync.push(true);
           DossierView.showToast("Foto do personagem adicionada.");
         };
         img.onerror = () => {
@@ -3110,14 +3523,16 @@
         DossierState.state.sheet.photo = "";
         DossierView.syncPhoto();
         DossierStorage.save();
+        if (window.CampaignSync) window.CampaignSync.push(true);
         DossierView.showToast("Foto removida.");
       }
 
       function changeDetCurrent(delta) {
         const s = DossierState.state.sheet;
         const stats = DossierState.calculateCombatStats(s);
-        const next = DossierState.clampNum(DossierState.getDetCurrent(s, stats) + delta, 0, stats.detMax, stats.detMax);
-        s.detCurrent = next >= stats.detMax ? null : next;
+        // Pode ultrapassar o máximo calculado (Determinação extra); o máximo em si não é alterado
+        const next = DossierState.clampNum(DossierState.getDetCurrent(s, stats) + delta, 0, 999, stats.detMax);
+        s.detCurrent = next === stats.detMax ? null : next;
         DossierView.syncSheetDynamicElements();
         DossierStorage.save();
         if (next === 0) DossierView.showToast("Determinação zerada.");
@@ -3236,6 +3651,14 @@
           DossierState.state.viewMode = "light";
         }
         DossierView.renderFull();
+        DossierView.applyPalette();
+
+        document.addEventListener("click", (ev) => {
+          if (!ev.target.closest(".palette-menu-wrap")) closePaletteMenu();
+        });
+        document.addEventListener("keydown", (ev) => {
+          if (ev.key === "Escape") closePaletteMenu();
+        });
       }
 
       return {
@@ -3250,6 +3673,9 @@
         changeDetExtra,
         changeDetCurrent,
         restoreDet,
+        setPalette,
+        togglePaletteMenu,
+        closePaletteMenu,
         pickPhoto,
         handlePhotoInput,
         handlePhotoDrop,
@@ -3277,6 +3703,99 @@
     window.addEventListener("resize", () => {
       DossierView.resizeAllTextareas();
     });
+  </script>
+  <script>
+    /* =========================================================================
+       SINCRONIZAÇÃO COM A CAMPANHA (opcional — envia a ficha para o painel do mestre)
+       Cole abaixo os mesmos dados do Firebase usados em mesa_do_mestre_jlu.html
+       ========================================================================= */
+    window.CampaignSync = (() => {
+      const FIREBASE_CONFIG = {
+        apiKey: "COLE_AQUI",
+        authDomain: "SEU-PROJETO.firebaseapp.com",
+        databaseURL: "https://SEU-PROJETO-default-rtdb.firebaseio.com",
+        projectId: "SEU-PROJETO",
+        appId: "COLE_AQUI"
+      };
+      const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
+      const KEY = "jlu_campaign_v1";
+      let rtdb = null, db = null, code = "", playerId = "", armed = false, warned = false;
+
+      try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); code = s.code || ""; playerId = s.playerId || ""; } catch (e) {}
+      if (!playerId) playerId = "p" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ code, playerId })); } catch (e) {} };
+      const toast = (m) => DossierView.showToast(m);
+      const label = () => {
+        const b = document.getElementById("btnCampaign");
+        if (!b) return;
+        const on = Boolean(code);
+        const t = on ? "Campanha ligada • " + code + " (clique para desconectar)" : "Campanha desligada — compartilhar ficha com o mestre";
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", String(on));
+        b.title = t;
+        b.setAttribute("aria-label", t);
+      };
+
+      async function load() {
+        if (rtdb) return;
+        if (FIREBASE_CONFIG.apiKey.startsWith("COLE")) throw new Error("config");
+        const [app, d] = await Promise.all([import(SDK + "firebase-app.js"), import(SDK + "firebase-database.js")]);
+        db = d.getDatabase(app.initializeApp(FIREBASE_CONFIG));
+        rtdb = d;
+      }
+
+      function payload() {
+        const s = DossierState.state.sheet;
+        const stats = DossierState.calculateCombatStats(s);
+        const attrs = {};
+        for (const a of JLURPG_RULES.ATTR_LIST) {
+          const o = s.attrs[a.key];
+          attrs[a.key] = { base: o.base, bonus: o.bonus, epc: o.epc, total: DossierState.getAttrTotal(o) };
+        }
+        return JSON.parse(JSON.stringify({
+          hero: s.heroName, civil: s.civilId, player: s.player, mentor: s.mentor, origin: s.origin,
+          archetype: s.archetype, rank: s.rank, golden: s.goldenCircleText, powers: s.powersText,
+          equipment: s.equipmentText, inventory: s.inventory, attrs, conditions: s.conditions,
+          roteiro: s.roteiro, crisis: s.crisis, def: stats.defense, init: stats.initiative,
+          rd: stats.damageReduction, det: { cur: DossierState.getDetCurrent(s, stats), max: stats.detMax }
+        }));
+      }
+
+      async function push(withPhoto) {
+        if (!code) return;
+        try {
+          await load();
+          const { ref, set, onDisconnect, serverTimestamp } = rtdb;
+          const base = "campaigns/" + code;
+          const node = ref(db, base + "/players/" + playerId);
+          await set(node, Object.assign(payload(), { online: true, updatedAt: serverTimestamp() }));
+          if (!armed) { armed = true; onDisconnect(ref(db, base + "/players/" + playerId + "/online")).set(false); }
+          if (withPhoto) await set(ref(db, base + "/photos/" + playerId), DossierState.state.sheet.photo || null);
+          warned = false;
+        } catch (e) {
+          if (!warned) { warned = true; toast("Não foi possível sincronizar com a campanha."); }
+        }
+      }
+
+      async function toggle() {
+        if (code) {
+          if (!confirm("Desconectar da campanha " + code + "? O mestre deixará de ver esta ficha.")) return;
+          try { await load(); const { ref, remove } = rtdb; await remove(ref(db, "campaigns/" + code + "/players/" + playerId)); await remove(ref(db, "campaigns/" + code + "/photos/" + playerId)); } catch (e) {}
+          code = ""; armed = false; persist(); label(); toast("Desconectado da campanha.");
+          return;
+        }
+        const typed = prompt("Código da campanha (informado pelo mestre):");
+        const c = String(typed || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 24);
+        if (!c) return;
+        try { await load(); } catch (e) { toast("Configure o Firebase em CampaignSync (FIREBASE_CONFIG) antes de conectar."); return; }
+        code = c; armed = false; persist(); label();
+        await push(true);
+        toast("Conectado à campanha " + code + ".");
+      }
+
+      window.addEventListener("load", () => { label(); if (code) push(true); });
+      return { push, toggle };
+    })();
   </script>
 </body>
 </html>
