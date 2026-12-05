@@ -2033,7 +2033,6 @@
           },
           powersText: "",
           equipmentText: "",
-          tracoText: "",
           tracoConhecimentosText: "",
           detExtra: 0,
           detCurrent: null,
@@ -2092,7 +2091,6 @@
                       : "",
           powersText: typeof rawSheet.powersText === "string" ? rawSheet.powersText : "",
           equipmentText: typeof rawSheet.equipmentText === "string" ? rawSheet.equipmentText : "",
-          tracoText: typeof rawSheet.tracoText === "string" ? rawSheet.tracoText : "",
           tracoConhecimentosText: typeof rawSheet.tracoConhecimentosText === "string" ? rawSheet.tracoConhecimentosText : "",
           detExtra: clampNum(rawSheet.detExtra, -50, 200, 0),
           detCurrent: rawSheet.detCurrent === null || rawSheet.detCurrent === undefined
@@ -2635,16 +2633,7 @@
                   data-input="fieldAuto" data-args='["powersText"]'>${escapeHTML(s.powersText)}</textarea>
               </section>
 
-              <!-- 6. TRAÇO -->
-              <section class="section-block">
-                <h2 class="section-title">TRAÇO</h2>
-                <textarea class="modern-textarea powers-box auto-expand" data-field="tracoText"
-                  aria-label="Traço"
-                  placeholder="Descreva os traços do personagem..."
-                  data-input="fieldAuto" data-args='["tracoText"]'>${escapeHTML(s.tracoText)}</textarea>
-              </section>
-
-              <!-- 6b. TRAÇO E CONHECIMENTOS -->
+              <!-- 6. TRAÇO E CONHECIMENTOS -->
               <section class="section-block">
                 <h2 class="section-title">TRAÇO E CONHECIMENTOS</h2>
                 <textarea class="modern-textarea powers-box auto-expand" data-field="tracoConhecimentosText"
@@ -3573,7 +3562,7 @@
         return JSON.parse(JSON.stringify({
           hero: s.heroName, civil: s.civilId, player: s.player, mentor: s.mentor, origin: s.origin,
           archetype: s.archetype, rank: s.rank, golden: s.goldenCircleText, powers: s.powersText,
-          traco: s.tracoText, tracoConhecimentos: s.tracoConhecimentosText, equipment: s.equipmentText, inventory: s.inventory, attrs, conditions: s.conditions,
+          tracoConhecimentos: s.tracoConhecimentosText, equipment: s.equipmentText, inventory: s.inventory, attrs, conditions: s.conditions,
           roteiro: s.roteiro, crisis: s.crisis, def: stats.defense, init: stats.initiative,
           rd: stats.damageReduction, det: { cur: DossierState.getDetCurrent(s, stats), max: stats.detMax }
         }));
