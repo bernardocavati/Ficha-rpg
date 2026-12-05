@@ -87,7 +87,6 @@
       --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.65);
     }
 
-
     /* Assinatura visual dinâmica por Nível de Ameaça (Tier D a S) */
     .sheet-instance[data-rank="D"],
     .sheet-instance[data-rank="C"] {
@@ -172,68 +171,19 @@
       gap: 12px;
     }
 
-    .brand-cluster {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
+    
 
-    .dc-star-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      background: var(--dc-blue-soft);
-      color: var(--dc-blue);
-      font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      border: 1px solid rgba(21, 101, 192, 0.28);
-    }
+    
 
-    .dc-star-badge .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--dc-gold);
-    }
+    
 
-    .mode-switcher {
-      display: inline-flex;
-      align-items: center;
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-pill);
-      padding: 3px;
-      gap: 2px;
-    }
+    
 
-    .mode-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: var(--font-sans);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-    }
+    
 
-    .mode-btn.active {
-      background: var(--dc-blue);
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(21, 101, 192, 0.3);
-    }
+    
 
-    html[data-theme="dark"] .mode-btn.active {
-      background: var(--dc-gold);
-      color: #060b14;
-      box-shadow: 0 2px 10px rgba(250, 204, 21, 0.28);
-    }
+    
 
     .telemetry-cluster {
       display: flex;
@@ -503,63 +453,17 @@
       box-shadow: 0 0 0 2px var(--dc-crimson-soft), var(--shadow-lg);
     }
 
-    .edition-tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-color);
-    }
+    
 
-    .edition-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-color);
-      color: var(--text-secondary);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-    }
+    
 
-    .origin-banner-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 13px;
-      border-radius: var(--radius-pill);
-      background: var(--dc-blue-soft);
-      border: 1px solid rgba(21, 101, 192, 0.26);
-      color: var(--dc-blue);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
+    
 
-    .origin-banner-pill.origin-cosmic {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.36);
-      color: var(--dc-blue);
-    }
+    
 
-    .origin-banner-pill.origin-mystic {
-      background: var(--dc-gold-soft);
-      border-color: rgba(200, 138, 4, 0.36);
-      color: var(--dc-gold);
-    }
+    
 
-    .origin-banner-pill.origin-tactical {
-      background: var(--dc-emerald-soft);
-      border-color: rgba(5, 150, 105, 0.36);
-      color: var(--dc-emerald);
-    }
+    
 
     .dossier-header {
       display: flex;
@@ -681,11 +585,7 @@
       flex-shrink: 0;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
+    
 
     .tier-limit-banner {
       display: inline-flex;
@@ -941,11 +841,6 @@
       color: #ffffff;
     }
 
-    html[data-sheet-theme="dark"] .stepper-btn:hover {
-      background: var(--dc-gold);
-      color: #060b14;
-    }
-
     .attr-total-pill {
       padding: 6px 20px;
       border-radius: var(--radius-pill);
@@ -958,16 +853,7 @@
       letter-spacing: 0.06em;
     }
 
-    .attr-footer-note {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-color);
-      color: var(--text-secondary);
-      font-size: 11px;
-      line-height: 1.5;
-    }
+    
 
     /* =========================================================================
        6. STATUS DE COMBATE & TRILHA DE CONDIÇÕES
@@ -1258,22 +1144,11 @@
         gap: 8px;
       }
 
-      .brand-cluster {
-        width: 100%;
-        justify-content: space-between;
-        gap: 8px;
-      }
+      
 
-      .dc-star-badge {
-        padding: 5px 10px;
-        font-size: 11px;
-      }
+      
 
-      .mode-btn {
-        padding: 6px 10px;
-        font-size: 11px;
-        min-height: 32px;
-      }
+      
 
       .telemetry-cluster {
         width: 100%;
@@ -1313,10 +1188,7 @@
     }
 
     @media (max-width: 720px) {
-      .grid-3 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
+      
 
       .attributes-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1375,27 +1247,14 @@
       }
     }
 
-    @media (max-width: 520px) {
-      .grid-3 {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
+    
 
     @media (max-width: 480px) {
-      .brand-cluster {
-        flex-direction: column;
-        align-items: stretch;
-      }
+      
 
-      .dc-star-badge {
-        justify-content: center;
-      }
+      
 
-      .mode-switcher {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      
 
       .pax-pill {
         width: 100%;
@@ -1411,80 +1270,6 @@
     /* =========================================================================
        9. IMPRESSÃO E EXPORTAÇÃO EM PDF (@media print)
        ========================================================================= */
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 0;
-      }
-
-      html,
-      body {
-        background: #ffffff !important;
-        background-image: none !important;
-        color: #0f172a !important;
-        padding: 12mm 14mm !important;
-        margin: 0 !important;
-      }
-
-      .top-command-bar,
-      .toast-banner,
-      .stepper-btn,
-      .mini-round-btn,
-      .pax-step-group,
-      .attr-steppers-pair,
-      .attr-stepper-epc-row {
-        display: none !important;
-      }
-
-      .workspace-container {
-        max-width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-
-      .sheets-grid {
-        display: block !important;
-      }
-
-      .dossier-card {
-        background: #ffffff !important;
-        color: #0f172a !important;
-        border: 1px solid #cbd5e1 !important;
-        box-shadow: none !important;
-        padding: 18px 20px !important;
-        border-radius: 12px !important;
-      }
-
-      .dossier-card::after {
-        display: none !important;
-      }
-
-      .section-block,
-      .combat-section-keep,
-      .combat-layout,
-      .combat-stats-grid,
-      .combat-stat-card,
-      .conditions-box,
-      .attr-card,
-      .rules-card {
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-
-      .modern-input,
-      .modern-select,
-      .modern-textarea,
-      .attr-card,
-      .combat-stat-card,
-      .conditions-box,
-      .rules-card,
-      .attr-footer-note {
-        background: #ffffff !important;
-        color: #0f172a !important;
-        border-color: #cbd5e1 !important;
-        box-shadow: none !important;
-      }
-    }
 
     /* =========================================================================
        10. AJUSTES: DETERMINAÇÃO ATUAL, CONTRASTE, TOQUE E MOVIMENTO REDUZIDO
@@ -1492,42 +1277,19 @@
     :root { --text-muted: #55657a; }
     html[data-theme="dark"] { --text-muted: #8394ad; }
 
-    .det-current {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-    .det-current-value {
-      font-family: var(--font-mono);
-      font-weight: 800;
-      font-size: 0.95rem;
-      min-width: 76px;
-      text-align: center;
-    }
-    .det-dmg-btn {
-      min-width: 38px;
-      height: 32px;
-      padding: 0 10px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-surface-2);
-      color: var(--text-primary);
-      font: 700 0.75rem var(--font-mono);
-      cursor: pointer;
-    }
+    
+    
+    
     .det-controls.det-stacked { flex-direction: column; gap: 10px; }
     .det-buttons { display: flex; align-items: center; justify-content: center; gap: 14px; }
-    .det-dmg-btn.dmg { color: var(--dc-crimson); }
-    .det-dmg-btn.heal { color: var(--dc-emerald); }
-    .det-dmg-btn:hover { background: var(--bg-surface-3); }
+    
+    
+    
 
     .stepper-btn, .pax-step-btn, .mini-round-btn { min-width: 32px; min-height: 32px; }
     @media (pointer: coarse) {
       .stepper-btn, .pax-step-btn, .mini-round-btn { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
-      .det-dmg-btn { height: 40px; min-width: 44px; }
+      
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1584,7 +1346,7 @@
     .photo-placeholder:hover { color: var(--text-primary); background: var(--bg-surface-2); }
     .photo-icon { font-size: 2rem; }
     .photo-hint { font-size: 0.7rem; font-weight: 600; opacity: 0.85; }
-    .photo-actions { display: flex; gap: 8px; }
+    
     .btn-photo {
       flex: 1;
       min-height: 34px;
@@ -1606,10 +1368,6 @@
     @media (max-width: 520px) {
       .identity-fields { grid-template-columns: 1fr; }
     }
-    @media print {
-      .photo-actions { display: none !important; }
-      .photo-placeholder { visibility: hidden; }
-    }
 
     /* Campos preenchem toda a altura da foto (até a base da moldura) */
     .identity-layout { align-items: stretch; }
@@ -1627,9 +1385,6 @@
     }
     @media (max-width: 720px) {
       .identity-fields { align-content: start; }
-    }
-    @media print {
-      .photo-frame .btn-photo { display: none !important; }
     }
 
     /* Título principal no topo; "Justice League Unlimited" logo abaixo */
@@ -1706,7 +1461,6 @@
     .cg-table th { background: var(--bg-surface-2); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
     .cg-table td.cg-key { min-width: 96px; font-weight: 700; color: var(--text-primary); }
 
-
     /* Determinação acima do máximo = roxo */
     :root { --dc-purple: #7c3aed; }
     html[data-theme="dark"] { --dc-purple: #a78bfa; }
@@ -1715,8 +1469,8 @@
 
     .action-ghost-btn.icon-only { display: inline-flex; align-items: center; justify-content: center; padding-left: 12px; padding-right: 12px; }
 
-    button.campaign-tag { cursor: pointer; font-family: var(--font-sans); }
-    button.campaign-tag:hover { filter: brightness(1.12); }
+    
+    
 
     .theme-toggle {
       display: inline-flex;
@@ -2038,6 +1792,25 @@
       border-color: var(--dc-emerald);
       background: var(--dc-emerald-soft);
     }
+
+    /* =========================================================================
+       IMPRESSÃO / PDF
+       O JS força o tema claro e a paleta Default durante a impressão (beforeprint/afterprint);
+       aqui ficam só o layout e o que deve ser ocultado.
+       ========================================================================= */
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      html, body { background: #fff; background-image: none; padding: 12mm 14mm; margin: 0; }
+      .top-command-bar, .toast-banner, .stepper-btn, .mini-round-btn, .pax-step-group,
+      .attr-steppers-pair, .attr-stepper-epc-row, .palette-menu-wrap, .photo-frame .btn-photo { display: none !important; }
+      .photo-placeholder { visibility: hidden; }
+      .workspace-container { max-width: 100%; padding: 0; margin: 0; }
+      .sheets-grid { display: block; }
+      .dossier-card { box-shadow: none; padding: 18px 20px; border-radius: 12px; }
+      .dossier-card::after { display: none; }
+      .section-block, .combat-section-keep, .combat-layout, .combat-stats-grid, .combat-stat-card,
+      .conditions-box, .attr-card, .rules-card { break-inside: avoid; page-break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
@@ -2046,17 +1819,17 @@
     <div class="top-bar-inner">
       <div class="telemetry-cluster">
         <button type="button" class="theme-toggle" id="themeToggleBtn" title="Alternar tema" aria-label="Alternar entre modo branco e noturno"
-          onclick="DossierApp.setViewMode(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')"><svg class="theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+          data-click="toggleTheme"><svg class="theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 
         <div class="palette-menu-wrap">
-          <button type="button" class="theme-toggle" id="paletteBtn" title="Escolher tema de cores" aria-label="Escolher tema de cores" aria-haspopup="true" aria-expanded="false" onclick="DossierApp.togglePaletteMenu(event)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.3-.5-.8-.5-1.2 0-1.1.9-2 2-2h2.3a3.7 3.7 0 0 0 3.7-3.7C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></button>
+          <button type="button" class="theme-toggle" id="paletteBtn" title="Escolher tema de cores" aria-label="Escolher tema de cores" aria-haspopup="true" aria-expanded="false" data-click="togglePaletteMenu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.3-.5-.8-.5-1.2 0-1.1.9-2 2-2h2.3a3.7 3.7 0 0 0 3.7-3.7C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></button>
           <div class="palette-menu" id="paletteMenu" role="menu" aria-label="Temas de cores" hidden>
-            <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-option="default" onclick="DossierApp.setPalette('default')"><span class="palette-swatch" style="--sw: #38bdf8;"></span>Default<span class="palette-check" aria-hidden="true">✓</span></button>
-            <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-option="dracula" onclick="DossierApp.setPalette('dracula')"><span class="palette-swatch" style="--sw: #bd93f9;"></span>Dracula<span class="palette-check" aria-hidden="true">✓</span></button>
-            <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-option="green" onclick="DossierApp.setPalette('green')"><span class="palette-swatch" style="--sw: #4ade80;"></span>Verde<span class="palette-check" aria-hidden="true">✓</span></button>
-            <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-option="pink" onclick="DossierApp.setPalette('pink')"><span class="palette-swatch" style="--sw: #f472b6;"></span>Rosa<span class="palette-check" aria-hidden="true">✓</span></button>
-            <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-option="purple" onclick="DossierApp.setPalette('purple')"><span class="palette-swatch" style="--sw: #a78bfa;"></span>Roxo<span class="palette-check" aria-hidden="true">✓</span></button>
-            <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-option="yellow" onclick="DossierApp.setPalette('yellow')"><span class="palette-swatch" style="--sw: #facc15;"></span>Amarelo<span class="palette-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-option="default" data-click="setPalette" data-args='["default"]'><span class="palette-swatch" style="--sw: #38bdf8;"></span>Default<span class="palette-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-option="dracula" data-click="setPalette" data-args='["dracula"]'><span class="palette-swatch" style="--sw: #bd93f9;"></span>Dracula<span class="palette-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-option="green" data-click="setPalette" data-args='["green"]'><span class="palette-swatch" style="--sw: #4ade80;"></span>Verde<span class="palette-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-option="pink" data-click="setPalette" data-args='["pink"]'><span class="palette-swatch" style="--sw: #f472b6;"></span>Rosa<span class="palette-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-option="purple" data-click="setPalette" data-args='["purple"]'><span class="palette-swatch" style="--sw: #a78bfa;"></span>Roxo<span class="palette-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="palette-option" role="menuitemradio" aria-checked="false" data-palette-option="yellow" data-click="setPalette" data-args='["yellow"]'><span class="palette-swatch" style="--sw: #facc15;"></span>Amarelo<span class="palette-check" aria-hidden="true">✓</span></button>
           </div>
         </div>
 
@@ -2066,33 +1839,33 @@
             <span id="paxSpentDisplay">0</span>
             <span>/</span>
             <input type="number" class="pax-max-input" id="paxMaxInput" min="5" max="999" step="5" value="40"
-              aria-label="Limite máximo de PAX" onchange="DossierApp.setMaxPax(this.value)" />
+              aria-label="Limite máximo de PAX" data-change="maxPax" />
           </span>
           <div class="pax-step-group" aria-label="Ajustar limite máximo de PAX">
-            <button type="button" class="pax-step-btn" onclick="DossierApp.stepMaxPax(-5)" aria-label="Diminuir limite máximo de PAX">−</button>
-            <button type="button" class="pax-step-btn" onclick="DossierApp.stepMaxPax(5)" aria-label="Aumentar limite máximo de PAX">+</button>
+            <button type="button" class="pax-step-btn" data-click="stepMaxPax" data-args='[-5]' aria-label="Diminuir limite máximo de PAX">−</button>
+            <button type="button" class="pax-step-btn" data-click="stepMaxPax" data-args='[5]' aria-label="Aumentar limite máximo de PAX">+</button>
           </div>
           <span class="pax-status-badge ok" id="paxStatusBadge" aria-live="polite">OK</span>
         </div>
 
         <div class="roteiro-pill">
           <span style="color: var(--dc-blue);">ROTEIRO</span>
-          <button type="button" class="mini-round-btn" onclick="DossierApp.changeRoteiro(-1)" aria-label="Diminuir Pontos de Roteiro">−</button>
+          <button type="button" class="mini-round-btn" data-click="changeRoteiro" data-args='[-1]' aria-label="Diminuir Pontos de Roteiro">−</button>
           <span id="roteiroDisplay" aria-live="polite">0</span>
-          <button type="button" class="mini-round-btn" onclick="DossierApp.changeRoteiro(1)" aria-label="Aumentar Pontos de Roteiro">+</button>
+          <button type="button" class="mini-round-btn" data-click="changeRoteiro" data-args='[1]' aria-label="Aumentar Pontos de Roteiro">+</button>
         </div>
 
-        <button type="button" class="crisis-pill" id="crisisTopBtn" aria-pressed="false" onclick="DossierApp.toggleCrisis()">
+        <button type="button" class="crisis-pill" id="crisisTopBtn" aria-pressed="false" data-click="toggleCrisis">
           ⚠️ CRISE
         </button>
 
         <div class="file-actions-group" aria-label="Ações de arquivo e impressão">
-          <button type="button" class="action-ghost-btn icon-only" onclick="DossierApp.exportJson()" title="Baixar ficha" aria-label="Baixar ficha"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></button>
-          <button type="button" class="action-ghost-btn icon-only" onclick="DossierApp.triggerImportJson()" title="Importar ficha" aria-label="Importar ficha"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/></svg></button>
-          <button type="button" class="action-ghost-btn" onclick="DossierApp.printSheet()">Imprimir Ficha</button>
-          <button type="button" class="action-ghost-btn" id="resetSheetBtn" onclick="DossierApp.resetSheet()">↺ Limpar</button>
-          <button type="button" class="action-ghost-btn icon-only campaign-toggle" id="btnCampaign" aria-pressed="false" onclick="CampaignSync.toggle()" title="Campanha (offline) — compartilhar ficha com o mestre" aria-label="Campanha (offline) — compartilhar ficha com o mestre"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></button>
-          <input type="file" id="importJsonInput" accept="application/json,.json" style="display: none;" onchange="DossierApp.handleJsonFile(event)" />
+          <button type="button" class="action-ghost-btn icon-only" data-click="exportJson" title="Baixar ficha" aria-label="Baixar ficha"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></button>
+          <button type="button" class="action-ghost-btn icon-only" data-click="triggerImportJson" title="Importar ficha" aria-label="Importar ficha"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/></svg></button>
+          <button type="button" class="action-ghost-btn" data-click="printSheet">Imprimir Ficha</button>
+          <button type="button" class="action-ghost-btn" id="resetSheetBtn" data-click="resetSheet">↺ Limpar</button>
+          <button type="button" class="action-ghost-btn icon-only campaign-toggle" id="btnCampaign" aria-pressed="false" data-click="campaignToggle" title="Campanha (offline) — compartilhar ficha com o mestre" aria-label="Campanha (offline) — compartilhar ficha com o mestre"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></button>
+          <input type="file" id="importJsonInput" accept="application/json,.json" style="display: none;" data-change="importFile" />
         </div>
       </div>
     </div>
@@ -2260,6 +2033,8 @@
           },
           powersText: "",
           equipmentText: "",
+          tracoText: "",
+          tracoConhecimentosText: "",
           detExtra: 0,
           detCurrent: null,
           defBonus: 0,
@@ -2317,6 +2092,8 @@
                       : "",
           powersText: typeof rawSheet.powersText === "string" ? rawSheet.powersText : "",
           equipmentText: typeof rawSheet.equipmentText === "string" ? rawSheet.equipmentText : "",
+          tracoText: typeof rawSheet.tracoText === "string" ? rawSheet.tracoText : "",
+          tracoConhecimentosText: typeof rawSheet.tracoConhecimentosText === "string" ? rawSheet.tracoConhecimentosText : "",
           detExtra: clampNum(rawSheet.detExtra, -50, 200, 0),
           detCurrent: rawSheet.detCurrent === null || rawSheet.detCurrent === undefined
             ? null
@@ -2556,18 +2333,6 @@
         return n >= 0 ? `+${n}` : `${n}`;
       }
 
-      function getOriginBadgeMeta(origin) {
-        if (!origin) {
-          return { text: "UNIVERSO DC • SEM ORIGEM", cls: "" };
-        }
-        const cosmic = ["Kryptoniano", "Marciano", "Novo Deus", "Tamaraneano", "Thanagariano", "Velocista"];
-        const mystic = ["Amazonas", "Atlante", "Homo Magi", "Mítico"];
-        let cls = "origin-tactical";
-        if (cosmic.includes(origin)) cls = "origin-cosmic";
-        else if (mystic.includes(origin)) cls = "origin-mystic";
-        return { text: `ORIGEM: ${origin}`, cls };
-      }
-
       function autoResizeTextarea(el) {
         if (!el) return;
         el.style.height = "auto";
@@ -2583,7 +2348,6 @@
         const s = DossierState.state.sheet;
         const stats = DossierState.calculateCombatStats(s);
         const tier = stats.tier;
-        const originMeta = getOriginBadgeMeta(s.origin);
         const detCur = DossierState.getDetCurrent(s, stats);
 
         const originOptionsHTML = [
@@ -2605,7 +2369,7 @@
         const rankButtonsHTML = Object.keys(JLURPG_RULES.THREAT_TIERS)
           .map(
             (code) =>
-              `<button type="button" class="rank-btn ${s.rank === code ? "active" : ""}" data-rank-btn="${code}" aria-pressed="${s.rank === code}" onclick="DossierApp.setRank('${code}')" title="${escapeHTML(JLURPG_RULES.THREAT_TIERS[code].label)}">${code}</button>`
+              `<button type="button" class="rank-btn ${s.rank === code ? "active" : ""}" data-rank-btn="${code}" aria-pressed="${s.rank === code}" data-click="setRank" data-args='["${code}"]' title="${escapeHTML(JLURPG_RULES.THREAT_TIERS[code].label)}">${code}</button>`
           )
           .join("");
 
@@ -2620,10 +2384,10 @@
               <div class="attr-name">${item.label}</div>
 
               <div class="attr-hero-score">
-                <button type="button" class="attr-base-big" title="Clique para ciclar Base de +3 em +3 (0 até +${tier.maxBase})" aria-label="Base de ${item.label}: ${d.base}. Clique para avançar em 3" onclick="DossierApp.cycleAttrBase('${item.key}')">${d.base}</button>
+                <button type="button" class="attr-base-big" title="Clique para ciclar Base de +3 em +3 (0 até +${tier.maxBase})" aria-label="Base de ${item.label}: ${d.base}. Clique para avançar em 3" data-click="cycleAttrBase" data-args='["${item.key}"]'>${d.base}</button>
                 <div class="attr-exponents-col">
-                  <button type="button" class="exp-pill bonus ${bonusNegClass}" title="Bônus (Origem/Itens) — clique para +1, botão direito para -1" aria-label="Bônus de ${item.label}: ${formatSigned(d.bonus)}" onclick="DossierApp.updateAttr('${item.key}', 'bonus', 1)" oncontextmenu="event.preventDefault(); DossierApp.updateAttr('${item.key}', 'bonus', -1);">${formatSigned(d.bonus)}</button>
-                  <button type="button" class="exp-pill epc" title="EPC (não gasta PAX) — clique para +1, botão direito para -1" aria-label="EPC de ${item.label}: ${formatSigned(d.epc)}" onclick="DossierApp.updateAttr('${item.key}', 'epc', 1)" oncontextmenu="event.preventDefault(); DossierApp.updateAttr('${item.key}', 'epc', -1);">${formatSigned(d.epc)}</button>
+                  <button type="button" class="exp-pill bonus ${bonusNegClass}" title="Bônus (Origem/Itens) — clique para +1, botão direito para -1" aria-label="Bônus de ${item.label}: ${formatSigned(d.bonus)}" data-click="updateAttr" data-args='["${item.key}","bonus",1]' data-contextmenu="attrInverse">${formatSigned(d.bonus)}</button>
+                  <button type="button" class="exp-pill epc" title="EPC (não gasta PAX) — clique para +1, botão direito para -1" aria-label="EPC de ${item.label}: ${formatSigned(d.epc)}" data-click="updateAttr" data-args='["${item.key}","epc",1]' data-contextmenu="attrInverse">${formatSigned(d.epc)}</button>
                 </div>
               </div>
 
@@ -2633,22 +2397,22 @@
 
               <div class="attr-steppers-pair">
                 <div class="attr-stepper-pill">
-                  <button type="button" class="stepper-btn" onclick="DossierApp.updateAttr('${item.key}', 'base', -3)" aria-label="Diminuir Base de ${item.label} em 3">−</button>
-                  <span class="stepper-caption">BASE +3</span>
-                  <button type="button" class="stepper-btn" onclick="DossierApp.updateAttr('${item.key}', 'base', 3)" aria-label="Aumentar Base de ${item.label} em 3">+</button>
+                  <button type="button" class="stepper-btn" data-click="updateAttr" data-args='["${item.key}","base",-3]' aria-label="Diminuir Base de ${item.label} em 3">−</button>
+                  <span class="stepper-caption">BASE</span>
+                  <button type="button" class="stepper-btn" data-click="updateAttr" data-args='["${item.key}","base",3]' aria-label="Aumentar Base de ${item.label} em 3">+</button>
                 </div>
                 <div class="attr-stepper-pill">
-                  <button type="button" class="stepper-btn" onclick="DossierApp.updateAttr('${item.key}', 'bonus', -1)" aria-label="Diminuir Bônus de ${item.label}">−</button>
+                  <button type="button" class="stepper-btn" data-click="updateAttr" data-args='["${item.key}","bonus",-1]' aria-label="Diminuir Bônus de ${item.label}">−</button>
                   <span class="stepper-caption">BÔN</span>
-                  <button type="button" class="stepper-btn" onclick="DossierApp.updateAttr('${item.key}', 'bonus', 1)" aria-label="Aumentar Bônus de ${item.label}">+</button>
+                  <button type="button" class="stepper-btn" data-click="updateAttr" data-args='["${item.key}","bonus",1]' aria-label="Aumentar Bônus de ${item.label}">+</button>
                 </div>
               </div>
 
               <div class="attr-stepper-epc-row">
                 <div class="attr-stepper-pill">
-                  <button type="button" class="stepper-btn" onclick="DossierApp.updateAttr('${item.key}', 'epc', -1)" aria-label="Diminuir EPC de ${item.label}">−</button>
+                  <button type="button" class="stepper-btn" data-click="updateAttr" data-args='["${item.key}","epc",-1]' aria-label="Diminuir EPC de ${item.label}">−</button>
                   <span class="stepper-caption">EPC</span>
-                  <button type="button" class="stepper-btn" onclick="DossierApp.updateAttr('${item.key}', 'epc', 1)" aria-label="Aumentar EPC de ${item.label}">+</button>
+                  <button type="button" class="stepper-btn" data-click="updateAttr" data-args='["${item.key}","epc",1]' aria-label="Aumentar EPC de ${item.label}">+</button>
                 </div>
               </div>
 
@@ -2660,7 +2424,7 @@
         const conditionCardsHTML = JLURPG_RULES.CONDITION_TRACK.map((cond) => {
           const active = Boolean(s.conditions[cond.key]);
           return `
-            <button type="button" class="condition-track-card ${active ? "active" : ""}" data-condition-btn="${cond.key}" aria-pressed="${active}" onclick="DossierApp.toggleCondition('${cond.key}')">
+            <button type="button" class="condition-track-card ${active ? "active" : ""}" data-condition-btn="${cond.key}" aria-pressed="${active}" data-click="toggleCondition" data-args='["${cond.key}"]'>
               <span class="condition-track-top">
                 <span>${cond.label}</span>
                 <span data-condition-state="${cond.key}">${active ? "ATIVO" : "LIVRE"}</span>
@@ -2692,20 +2456,20 @@
                 <div class="identity-layout">
                   <div class="photo-block">
                     <div class="photo-frame" data-photo-frame
-                      ondragover="event.preventDefault(); this.classList.add('drag-over')"
-                      ondragleave="this.classList.remove('drag-over')"
-                      ondrop="this.classList.remove('drag-over'); DossierApp.handlePhotoDrop(event)">
-                      <img class="photo-img" data-photo-img alt="Foto do personagem" title="Clique para trocar a foto" onclick="DossierApp.pickPhoto()" ${s.photo ? `src="${escapeHTML(s.photo)}"` : "hidden"} />
+                      data-dragover="photoDragOver"
+                      data-dragleave="photoDragLeave"
+                      data-drop="photoDrop">
+                      <img class="photo-img" data-photo-img alt="Foto do personagem" title="Clique para trocar a foto" data-click="pickPhoto" ${s.photo ? `src="${escapeHTML(s.photo)}"` : "hidden"} />
                       <button type="button" class="photo-placeholder" data-photo-placeholder ${s.photo ? "hidden" : ""}
-                        onclick="DossierApp.pickPhoto()" aria-label="Adicionar foto do personagem">
+                        data-click="pickPhoto" aria-label="Adicionar foto do personagem">
                         <span class="photo-icon" aria-hidden="true">📷</span>
                         <span>Adicionar foto</span>
                         <span class="photo-hint">clique ou arraste uma imagem</span>
                       </button>
                       <button type="button" class="btn-photo danger" data-photo-remove ${s.photo ? "" : "hidden"}
-                        onclick="DossierApp.removePhoto()" aria-label="Remover foto do personagem">✕ Remover</button>
+                        data-click="removePhoto" aria-label="Remover foto do personagem">✕ Remover</button>
                     </div>
-                    <input type="file" accept="image/*" hidden data-photo-input onchange="DossierApp.handlePhotoInput(this)" />
+                    <input type="file" accept="image/*" hidden data-photo-input data-change="photoInput" />
                   </div>
 
                   <div class="identity-fields">
@@ -2713,37 +2477,37 @@
                       <label class="field-label" for="${instanceId}_heroName">NOME DE HERÓI</label>
                       <input id="${instanceId}_heroName" type="text" class="modern-input" data-field="heroName"
                         value="${escapeHTML(s.heroName)}" placeholder="Codinome heróico..."
-                        oninput="DossierApp.updateField('heroName', this.value)" />
+                        data-input="field" data-args='["heroName"]' />
                     </div>
                     <div class="field-group">
                       <label class="field-label" for="${instanceId}_civilId">IDENTIDADE CIVIL</label>
                       <input id="${instanceId}_civilId" type="text" class="modern-input" data-field="civilId"
                         value="${escapeHTML(s.civilId)}" placeholder="Nome civil / identidade secreta..."
-                        oninput="DossierApp.updateField('civilId', this.value)" />
+                        data-input="field" data-args='["civilId"]' />
                     </div>
                     <div class="field-group">
                       <label class="field-label" for="${instanceId}_player">JOGADOR</label>
                       <input id="${instanceId}_player" type="text" class="modern-input" data-field="player"
                         value="${escapeHTML(s.player)}" placeholder="Nome do jogador..."
-                        oninput="DossierApp.updateField('player', this.value)" />
+                        data-input="field" data-args='["player"]' />
                     </div>
                     <div class="field-group">
                       <label class="field-label" for="${instanceId}_mentor">MENTOR / GRUPO</label>
                       <input id="${instanceId}_mentor" type="text" class="modern-input" data-field="mentor"
                         value="${escapeHTML(s.mentor)}" placeholder="Mentor, equipe ou afiliação..."
-                        oninput="DossierApp.updateField('mentor', this.value)" />
+                        data-input="field" data-args='["mentor"]' />
                     </div>
                     <div class="field-group">
                       <label class="field-label" for="${instanceId}_archetype">ARQUÉTIPO</label>
                       <select id="${instanceId}_archetype" class="modern-select" data-field="archetype"
-                        onchange="DossierApp.updateField('archetype', this.value)">
+                        data-change="field" data-args='["archetype"]'>
                         ${archetypeOptionsHTML}
                       </select>
                     </div>
                     <div class="field-group">
                       <label class="field-label" for="${instanceId}_origin">ORIGEM</label>
                       <select id="${instanceId}_origin" class="modern-select" data-field="origin"
-                        onchange="DossierApp.updateField('origin', this.value)">
+                        data-change="field" data-args='["origin"]'>
                         ${originOptionsHTML}
                       </select>
                     </div>
@@ -2757,7 +2521,7 @@
                 <textarea class="modern-textarea powers-box auto-expand" data-field="goldenCircleText"
                   aria-label="O Círculo Dourado: por que luta, como luta e por quem luta"
                   placeholder="Descreva por que luta, como luta e por quem luta o herói..."
-                  oninput="DossierApp.updateField('goldenCircleText', this.value); DossierView.autoResizeTextarea(this);">${escapeHTML(s.goldenCircleText)}</textarea>
+                  data-input="fieldAuto" data-args='["goldenCircleText"]'>${escapeHTML(s.goldenCircleText)}</textarea>
               </section>
 
               <!-- 3. ATRIBUTOS -->
@@ -2782,8 +2546,8 @@
                       <div class="det-controls det-stacked">
                         <span class="combat-stat-value${detCur > stats.detMax ? " over" : ""}" data-det-value aria-live="polite" title="Determinação atual / máxima"><span data-stat="detCurrent">${detCur}</span> / <span data-stat="detMaxLabel">${stats.detMax}</span></span>
                         <div class="det-buttons">
-                          <button type="button" class="mini-round-btn" onclick="DossierApp.changeDetCurrent(-1)" aria-label="Diminuir Determinação atual">−</button>
-                          <button type="button" class="mini-round-btn" onclick="DossierApp.changeDetCurrent(1)" aria-label="Aumentar Determinação atual">+</button>
+                          <button type="button" class="mini-round-btn" data-click="changeDetCurrent" data-args='[-1]' aria-label="Diminuir Determinação atual">−</button>
+                          <button type="button" class="mini-round-btn" data-click="changeDetCurrent" data-args='[1]' aria-label="Aumentar Determinação atual">+</button>
                         </div>
                       </div>
                       <div class="integrity-track" aria-hidden="true">
@@ -2795,9 +2559,9 @@
                       <span class="combat-stat-label">DEFESA</span>
                       <span class="combat-stat-formula" data-formula="defense">(Base ${tier.defBase} + Bônus)</span>
                       <div class="det-controls">
-                        <button type="button" class="mini-round-btn" onclick="DossierApp.changeDefBonus(-1)" aria-label="Diminuir bônus de Defesa">−</button>
+                        <button type="button" class="mini-round-btn" data-click="changeDefBonus" data-args='[-1]' aria-label="Diminuir bônus de Defesa">−</button>
                         <span class="combat-stat-value neutral" data-stat="defense">${stats.defense}</span>
-                        <button type="button" class="mini-round-btn" onclick="DossierApp.changeDefBonus(1)" aria-label="Aumentar bônus de Defesa">+</button>
+                        <button type="button" class="mini-round-btn" data-click="changeDefBonus" data-args='[1]' aria-label="Aumentar bônus de Defesa">+</button>
                       </div>
                       <span class="combat-note-caption">O Atributo Resistência só é somado à Defesa durante a Ação de Bloquear.</span>
                     </div>
@@ -2806,9 +2570,9 @@
                       <span class="combat-stat-label">INICIATIVA</span>
                       <span class="combat-stat-formula">(10 + AGILIDADE)</span>
                       <div class="det-controls">
-                        <button type="button" class="mini-round-btn" onclick="DossierApp.changeInitBonus(-1)" aria-label="Diminuir bônus de Iniciativa">−</button>
+                        <button type="button" class="mini-round-btn" data-click="changeInitBonus" data-args='[-1]' aria-label="Diminuir bônus de Iniciativa">−</button>
                         <span class="combat-stat-value neutral" data-stat="initiative">${stats.initiative}</span>
-                        <button type="button" class="mini-round-btn" onclick="DossierApp.changeInitBonus(1)" aria-label="Aumentar bônus de Iniciativa">+</button>
+                        <button type="button" class="mini-round-btn" data-click="changeInitBonus" data-args='[1]' aria-label="Aumentar bônus de Iniciativa">+</button>
                       </div>
                       <div class="initiative-sub-pill">10 + Agilidade (+ Bônus de Poderes)</div>
                     </div>
@@ -2817,9 +2581,9 @@
                       <span class="combat-stat-label">REDUÇÃO DE DANO (RD)</span>
                       <span class="combat-stat-formula">RD (Poderes / Traços / Armaduras)</span>
                       <div class="det-controls">
-                        <button type="button" class="mini-round-btn" onclick="DossierApp.changeRdBonus(-1)" aria-label="Diminuir Redução de Dano">−</button>
+                        <button type="button" class="mini-round-btn" data-click="changeRdBonus" data-args='[-1]' aria-label="Diminuir Redução de Dano">−</button>
                         <span class="combat-stat-value neutral" data-stat="damageReduction">${stats.damageReduction}</span>
-                        <button type="button" class="mini-round-btn" onclick="DossierApp.changeRdBonus(1)" aria-label="Aumentar Redução de Dano">+</button>
+                        <button type="button" class="mini-round-btn" data-click="changeRdBonus" data-args='[1]' aria-label="Aumentar Redução de Dano">+</button>
                       </div>
                       <span class="combat-note-caption">Resistência não fornece RD passiva.</span>
                     </div>
@@ -2848,12 +2612,12 @@
                       <div class="extra-fatigue-grid">
                         <button type="button" class="extra-fatigue-btn ${s.conditions.cansadoExtra1 ? "active" : ""}"
                           data-extra-condition="cansadoExtra1" aria-pressed="${Boolean(s.conditions.cansadoExtra1)}"
-                          onclick="DossierApp.toggleCondition('cansadoExtra1')">
+                          data-click="toggleCondition" data-args='["cansadoExtra1"]'>
                           Cansado Extra 1
                         </button>
                         <button type="button" class="extra-fatigue-btn ${s.conditions.cansadoExtra2 ? "active" : ""}"
                           data-extra-condition="cansadoExtra2" aria-pressed="${Boolean(s.conditions.cansadoExtra2)}"
-                          onclick="DossierApp.toggleCondition('cansadoExtra2')">
+                          data-click="toggleCondition" data-args='["cansadoExtra2"]'>
                           Cansado Extra 2
                         </button>
                       </div>
@@ -2868,25 +2632,43 @@
                 <textarea class="modern-textarea powers-box auto-expand" data-field="powersText"
                   aria-label="Poderes e Habilidades"
                   placeholder="Descreva os poderes, habilidades, perícias e manifestações do herói..."
-                  oninput="DossierApp.updateField('powersText', this.value); DossierView.autoResizeTextarea(this);">${escapeHTML(s.powersText)}</textarea>
+                  data-input="fieldAuto" data-args='["powersText"]'>${escapeHTML(s.powersText)}</textarea>
               </section>
 
-              <!-- 6. EQUIPAMENTOS & ITENS -->
+              <!-- 6. TRAÇO -->
+              <section class="section-block">
+                <h2 class="section-title">TRAÇO</h2>
+                <textarea class="modern-textarea powers-box auto-expand" data-field="tracoText"
+                  aria-label="Traço"
+                  placeholder="Descreva os traços do personagem..."
+                  data-input="fieldAuto" data-args='["tracoText"]'>${escapeHTML(s.tracoText)}</textarea>
+              </section>
+
+              <!-- 6b. TRAÇO E CONHECIMENTOS -->
+              <section class="section-block">
+                <h2 class="section-title">TRAÇO E CONHECIMENTOS</h2>
+                <textarea class="modern-textarea powers-box auto-expand" data-field="tracoConhecimentosText"
+                  aria-label="Traço e Conhecimentos"
+                  placeholder="Registre traços, conhecimentos, idiomas e áreas de especialização..."
+                  data-input="fieldAuto" data-args='["tracoConhecimentosText"]'>${escapeHTML(s.tracoConhecimentosText)}</textarea>
+              </section>
+
+              <!-- 7. EQUIPAMENTOS & ITENS -->
               <section class="section-block">
                 <h2 class="section-title">EQUIPAMENTOS &amp; ITENS</h2>
                 <textarea class="modern-textarea powers-box auto-expand" data-field="equipmentText"
                   aria-label="Equipamentos e Itens"
                   placeholder="Liste armas, artefatos, veículos, trajes e itens especiais..."
-                  oninput="DossierApp.updateField('equipmentText', this.value); DossierView.autoResizeTextarea(this);">${escapeHTML(s.equipmentText)}</textarea>
+                  data-input="fieldAuto" data-args='["equipmentText"]'>${escapeHTML(s.equipmentText)}</textarea>
               </section>
 
-              <!-- 7. INVENTÁRIO & ANOTAÇÕES GERAIS -->
+              <!-- 8. INVENTÁRIO & ANOTAÇÕES GERAIS -->
               <section class="section-block">
                 <h2 class="section-title">INVENTÁRIO</h2>
                 <textarea class="modern-textarea auto-expand" data-field="inventory"
                   aria-label="Inventário"
                   placeholder="Itens carregados no dia a dia, recursos e pertences..."
-                  oninput="DossierApp.updateField('inventory', this.value); DossierView.autoResizeTextarea(this);">${escapeHTML(s.inventory)}</textarea>
+                  data-input="fieldAuto" data-args='["inventory"]'>${escapeHTML(s.inventory)}</textarea>
               </section>
 
               <section class="section-block">
@@ -2894,10 +2676,10 @@
                 <textarea class="modern-textarea auto-expand" data-field="notes"
                   aria-label="Anotações Gerais"
                   placeholder="Histórico, aliados, fraquezas, ganchos de campanha..."
-                  oninput="DossierApp.updateField('notes', this.value); DossierView.autoResizeTextarea(this);">${escapeHTML(s.notes)}</textarea>
+                  data-input="fieldAuto" data-args='["notes"]'>${escapeHTML(s.notes)}</textarea>
               </section>
 
-              <!-- 8. REGRAS DE REFERÊNCIA -->
+              <!-- 9. REGRAS DE REFERÊNCIA -->
               <section class="section-block">
                 <h2 class="section-title">USO DE PONTOS DE ROTEIRO (PÁGS 6-9)</h2>
                 <div class="rules-card">
@@ -3021,9 +2803,6 @@
           themeBtn.setAttribute("aria-label", `Mudar para ${next}`);
         }
         document.querySelectorAll(".sheet-instance").forEach((inst) => inst.setAttribute("data-sheet-theme", mode));
-        document.querySelectorAll("[data-edition-pill]").forEach((el) => {
-          el.textContent = mode === "dark" ? "🌙 Modo Noturno • Batcave Edition" : "☀️ Modo Branco • Watchtower Edition";
-        });
       }
 
       function applyPalette() {
@@ -3097,7 +2876,6 @@
         const s = DossierState.state.sheet;
         const stats = DossierState.calculateCombatStats(s);
         const tier = stats.tier;
-        const originMeta = getOriginBadgeMeta(s.origin);
 
         document.querySelectorAll(".sheet-instance").forEach((inst) => {
           inst.setAttribute("data-rank", s.rank);
@@ -3134,11 +2912,6 @@
 
         document.querySelectorAll("[data-tier-banner]").forEach((el) => {
           el.textContent = `TIER ${tier.code} (${tier.name.toUpperCase()}): LIMITE MÁX. POR ATRIBUTO (BASE): +${tier.maxBase} • CUSTO: ${tier.paxPerStep} PAX / +3 BASE`;
-        });
-
-        document.querySelectorAll("[data-origin-badge]").forEach((el) => {
-          el.textContent = originMeta.text;
-          el.className = `origin-banner-pill ${originMeta.cls}`;
         });
 
         for (const item of JLURPG_RULES.ATTR_LIST) {
@@ -3393,17 +3166,6 @@
         DossierStorage.save();
       }
 
-      function changeDetExtra(delta) {
-        DossierState.state.sheet.detExtra = DossierState.clampNum(
-          (Number(DossierState.state.sheet.detExtra) || 0) + delta,
-          -50,
-          200,
-          0
-        );
-        DossierView.syncSheetDynamicElements();
-        DossierStorage.save();
-      }
-
       function changeDefBonus(delta) {
         DossierState.state.sheet.defBonus = DossierState.clampNum(
           (Number(DossierState.state.sheet.defBonus) || 0) + delta,
@@ -3538,13 +3300,6 @@
         if (next === 0) DossierView.showToast("Determinação zerada.");
       }
 
-      function restoreDet() {
-        DossierState.state.sheet.detCurrent = null;
-        DossierView.syncSheetDynamicElements();
-        DossierStorage.save();
-        DossierView.showToast("Determinação restaurada ao máximo.");
-      }
-
       function toggleCondition(condKey) {
         const conds = DossierState.state.sheet.conditions;
         if (!(condKey in conds)) return;
@@ -3640,6 +3395,69 @@
         DossierView.showToast("Ficha limpa e redefinida para Tier D.");
       }
 
+      // ---- Delegação de eventos: um listener por tipo de evento, ações em data-attributes ----
+      function bindActions() {
+        const simple = {
+          setRank, cycleAttrBase, updateAttr, toggleCondition, setPalette, stepMaxPax,
+          changeRoteiro, toggleCrisis, exportJson, triggerImportJson, printSheet, resetSheet,
+          pickPhoto, removePhoto, changeDetCurrent, changeDefBonus, changeInitBonus, changeRdBonus
+        };
+        const actions = {
+          toggleTheme: () => setViewMode(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"),
+          togglePaletteMenu: (el, ev) => togglePaletteMenu(ev),
+          maxPax: (el) => setMaxPax(el.value),
+          importFile: (el, ev) => handleJsonFile(ev),
+          photoInput: (el) => handlePhotoInput(el),
+          photoDragOver: (el, ev) => { ev.preventDefault(); el.classList.add("drag-over"); },
+          photoDragLeave: (el) => el.classList.remove("drag-over"),
+          photoDrop: (el, ev) => { el.classList.remove("drag-over"); handlePhotoDrop(ev); },
+          attrInverse: (el, ev, key, field, delta) => { ev.preventDefault(); updateAttr(key, field, -delta); },
+          field: (el, ev, name) => updateField(name, el.value),
+          fieldAuto: (el, ev, name) => { updateField(name, el.value); DossierView.autoResizeTextarea(el); },
+          campaignToggle: () => { if (window.CampaignSync) window.CampaignSync.toggle(); }
+        };
+        Object.entries(simple).forEach(([name, fn]) => {
+          actions[name] = (el, ev, ...args) => fn(...args);
+        });
+
+        ["click", "input", "change", "contextmenu", "dragover", "dragleave", "drop"].forEach((type) => {
+          document.addEventListener(type, (ev) => {
+            const el = ev.target && ev.target.closest ? ev.target.closest(`[data-${type}]`) : null;
+            if (!el) return;
+            const fn = actions[el.getAttribute(`data-${type}`)];
+            if (!fn) return;
+            let args = [];
+            try { args = el.dataset.args ? JSON.parse(el.dataset.args) : []; } catch (err) { args = []; }
+            fn(el, ev, ...args);
+          });
+        });
+      }
+
+      // Durante a impressão o tema claro e a paleta Default são forçados (sem sobrescrever CSS elemento a elemento)
+      function bindPrintMode() {
+        let backup = null;
+        const setSheets = (mode) => {
+          document.querySelectorAll(".sheet-instance").forEach((el) => el.setAttribute("data-sheet-theme", mode));
+        };
+        window.addEventListener("beforeprint", () => {
+          if (backup) return;
+          const root = document.documentElement;
+          backup = { theme: root.getAttribute("data-theme"), palette: root.getAttribute("data-palette") };
+          root.setAttribute("data-theme", "light");
+          root.setAttribute("data-palette", "default");
+          setSheets("light");
+          DossierView.resizeAllTextareas();
+        });
+        window.addEventListener("afterprint", () => {
+          if (!backup) return;
+          const root = document.documentElement;
+          root.setAttribute("data-theme", backup.theme);
+          root.setAttribute("data-palette", backup.palette);
+          setSheets(backup.theme);
+          backup = null;
+        });
+      }
+
       function init() {
         let hasSaved = false;
         try {
@@ -3652,6 +3470,8 @@
         }
         DossierView.renderFull();
         DossierView.applyPalette();
+        bindActions();
+        bindPrintMode();
 
         document.addEventListener("click", (ev) => {
           if (!ev.target.closest(".palette-menu-wrap")) closePaletteMenu();
@@ -3670,9 +3490,7 @@
         updateField,
         updateAttr,
         cycleAttrBase,
-        changeDetExtra,
         changeDetCurrent,
-        restoreDet,
         setPalette,
         togglePaletteMenu,
         closePaletteMenu,
@@ -3755,7 +3573,7 @@
         return JSON.parse(JSON.stringify({
           hero: s.heroName, civil: s.civilId, player: s.player, mentor: s.mentor, origin: s.origin,
           archetype: s.archetype, rank: s.rank, golden: s.goldenCircleText, powers: s.powersText,
-          equipment: s.equipmentText, inventory: s.inventory, attrs, conditions: s.conditions,
+          traco: s.tracoText, tracoConhecimentos: s.tracoConhecimentosText, equipment: s.equipmentText, inventory: s.inventory, attrs, conditions: s.conditions,
           roteiro: s.roteiro, crisis: s.crisis, def: stats.defense, init: stats.initiative,
           rd: stats.damageReduction, det: { cur: DossierState.getDetCurrent(s, stats), max: stats.detMax }
         }));
